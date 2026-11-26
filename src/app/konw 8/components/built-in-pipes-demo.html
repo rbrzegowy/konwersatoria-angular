@@ -1,0 +1,142 @@
+<section aria-labelledby="wbudowane-pipes" class="space-y-4">
+  <h2 id="wbudowane-pipes" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Wbudowane pipe’y
+  </h2>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Daty, ceny i liczby</h3>
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="format-locale" class="text-sm font-medium text-foreground"
+          >Lokalizacja formatów</label
+        >
+        <select
+          #formatLocale
+          id="format-locale"
+          [value]="locale()"
+          (change)="locale.set(formatLocale.value)"
+          class="rounded-lg border border-control-border bg-surface-raised px-2 py-1.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          <option value="pl-PL">Polski (Polska)</option>
+          <option value="en-US">Angielski (USA)</option>
+        </select>
+      </div>
+      <dl class="divide-y divide-divider text-sm">
+        <div class="flex flex-wrap justify-between gap-x-3 py-2">
+          <dt class="text-foreground-muted">Termin warsztatu <code>date</code></dt>
+          <dd [attr.lang]="locale()" class="font-semibold text-foreground">
+            {{ workshopDate | date: 'medium' : 'UTC' : locale() }} UTC
+          </dd>
+        </div>
+        <div class="flex flex-wrap justify-between gap-x-3 py-2">
+          <dt class="text-foreground-muted">Cena biletu <code>currency</code></dt>
+          <dd class="font-semibold text-foreground">
+            {{ 149.9 | currency: 'PLN' : 'symbol' : '1.2-2' : locale() }}
+          </dd>
+        </div>
+        <div class="flex flex-wrap justify-between gap-x-3 py-2">
+          <dt class="text-foreground-muted">Średnia ocena <code>number</code></dt>
+          <dd class="font-semibold text-foreground">{{ 4.286 | number: '1.1-2' : locale() }}</dd>
+        </div>
+        <div class="flex flex-wrap justify-between gap-x-3 py-2">
+          <dt class="text-foreground-muted">Zapełnienie sali <code>percent</code></dt>
+          <dd class="font-semibold text-foreground">{{ 0.75 | percent: '1.0-1' : locale() }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Tekst i podgląd listy</h3>
+      <dl class="divide-y divide-divider text-sm">
+        <div class="flex flex-wrap justify-between gap-x-3 py-2">
+          <dt class="text-foreground-muted">Kod zgłoszenia <code>uppercase</code></dt>
+          <dd class="font-semibold text-foreground">{{ 'ng-042' | uppercase }}</dd>
+        </div>
+        <div class="flex flex-wrap justify-between gap-x-3 py-2">
+          <dt class="text-foreground-muted">Klucz tagu <code>lowercase</code></dt>
+          <dd class="font-semibold text-foreground">{{ 'Angular' | lowercase }}</dd>
+        </div>
+        <div class="flex flex-wrap justify-between gap-x-3 py-2">
+          <dt class="text-foreground-muted">Nagłówek karty <code>titlecase</code></dt>
+          <dd class="font-semibold text-foreground">{{ 'laboratorium angulara' | titlecase }}</dd>
+        </div>
+        <div class="flex flex-wrap justify-between gap-x-3 py-2">
+          <dt class="text-foreground-muted">Pierwsze dwa warsztaty <code>slice</code></dt>
+          <dd class="font-semibold text-foreground">{{ (workshops | slice: 0 : 2).join(', ') }}</dd>
+        </div>
+        <div class="flex flex-wrap justify-between gap-x-3 py-2">
+          <dt class="text-foreground-muted">Prefiks kodu <code>slice | uppercase</code></dt>
+          <dd class="font-semibold text-foreground">{{ 'ng-042' | slice: 0 : 2 | uppercase }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Wolne miejsca według sali</h3>
+      <p class="text-sm text-foreground-muted">
+        <code>keyvalue</code> przygotowuje pary klucz–wartość do iteracji po słowniku.
+      </p>
+      <dl class="divide-y divide-divider rounded-lg bg-surface-muted px-3 text-sm">
+        @for (room of seatsByRoom | keyvalue; track room.key) {
+          <div class="flex justify-between gap-2 py-2 text-foreground">
+            <dt>{{ room.key }}</dt>
+            <dd class="font-semibold">{{ room.value }}</dd>
+          </div>
+        }
+      </dl>
+      <details class="text-sm text-foreground-muted">
+        <summary
+          class="cursor-pointer rounded-sm font-medium text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          Podgląd obiektu przez <code>json</code>
+        </summary>
+        <pre
+          class="mt-2 whitespace-pre-wrap rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+          >{{ seatsByRoom | json }}</pre>
+      </details>
+    </div>
+
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Komunikaty o zgłoszeniach</h3>
+      <p class="text-sm text-foreground-muted">
+        <code>i18nPlural</code> odmienia komunikat według liczby. Znak <code>#</code> podstawia
+        wartość.
+      </p>
+      <ul class="flex flex-wrap gap-2 text-sm text-foreground">
+        @for (count of applicationCounts; track count) {
+          <li class="rounded-md bg-surface-muted px-2 py-1">
+            {{ count | i18nPlural: applicationMessages }}
+          </li>
+        }
+      </ul>
+      <p class="text-sm text-foreground-muted">
+        <code>async</code> odczytuje status z <code>Observable</code>, a <code>i18nSelect</code>
+        zamienia klucz statusu na wiadomość dla uczestnika.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <button
+          type="button"
+          (click)="loadStatus('confirmed')"
+          class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          Symuluj potwierdzenie
+        </button>
+        <button
+          type="button"
+          (click)="loadStatus('waitlist')"
+          class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          Symuluj listę rezerwową
+        </button>
+      </div>
+      <p aria-live="polite" class="min-h-5 text-sm font-semibold text-foreground">
+        @let status = statusRequest | async;
+        @if (status) {
+          {{ status | i18nSelect: statusMessages }}
+        } @else {
+          Pobieranie statusu…
+        }
+      </p>
+    </div>
+  </div>
+</section>

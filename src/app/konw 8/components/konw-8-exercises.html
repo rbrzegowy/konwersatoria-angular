@@ -1,0 +1,78 @@
+<section aria-labelledby="cwiczenia" class="space-y-4 border-t border-divider pt-6">
+  <div class="space-y-2">
+    <h2 id="cwiczenia" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+      Ćwiczenia (120 min)
+    </h2>
+  </div>
+
+  <ol class="grid gap-3">
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">1. Karty warsztatów z jednego szablonu (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Użyj <code>NgTemplateOutlet</code> do wyświetlenia kart warsztatów w sekcjach „Najbliższe” i
+        „Polecane”. Przekaż do szablonu nazwę, salę i limit miejsc. Dodaj pusty stan listy przez
+        <code>&#64;empty</code>.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Sprawdź dwa różne zestawy danych oraz sekcję, której lista jest pusta.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">
+        2. Dyrektywa atrybutowa dla pełnej sali (25 min)
+      </h3>
+      <p class="text-sm text-foreground-muted">
+        Utwórz <code>appCapacityWarning</code> z wejściami na liczbę zapisów i limit. Powiąż klasę
+        hosta z warunkiem osiągnięcia limitu. Zastosuj dyrektywę do karty i wiersza tabeli. Przy
+        wyróżnieniu pokaż też tekst „Sala pełna”.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Przy limicie 8 sprawdź 7, 8 i 9 zapisów. Ostrzeżenie powinno się pojawić od 8 zapisów.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">
+        3. Dyrektywa strukturalna dla listy rezerwowej (30 min)
+      </h3>
+      <p class="text-sm text-foreground-muted">
+        Utwórz <code>*appWhenSoldOut</code> i użyj <code>TemplateRef</code> oraz
+        <code>ViewContainerRef</code>. Pokaż instrukcję dołączenia do listy rezerwowej po
+        wyczerpaniu miejsc. Przekaż liczbę oczekujących przez <code>let</code>, a dla wolnych miejsc
+        użyj alternatywy <code>else</code>.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Zmień liczbę wolnych miejsc z 3 na 0 i z 0 na 1. Za każdym razem sprawdź, czy na stronie
+        jest dokładnie jeden właściwy komunikat.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">
+        4. Formatowanie zgłoszeń wbudowanymi pipe’ami (20 min)
+      </h3>
+      <p class="text-sm text-foreground-muted">
+        Wyświetl datę zgłoszenia, cenę w PLN i udział zajętych miejsc za pomocą
+        <code>date</code>, <code>currency</code> oraz <code>percent</code>. Wczytaj status z
+        opóźnionego <code>Observable</code> przez <code>async</code>.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Sprawdź polskie formaty, 75% dla wartości 0,75 oraz stan ładowania przed wynikiem.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">5. Własny pipe z inicjałami uczestnika (20 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Zaimplementuj <code>participantInitials</code> z <code>PipeTransform</code>. Wyświetl
+        inicjały obok zgłoszenia. Dodaj argument z maksymalną liczbą inicjałów i ustaw jego wartość
+        domyślną na 2.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Oczekiwane wyniki to AN dla „ Anna&nbsp;&nbsp;Nowak ”, A po ustawieniu limitu 1, E dla „Ewa”
+        i „—” dla pustej wartości.
+      </p>
+    </li>
+  </ol>
+</section>

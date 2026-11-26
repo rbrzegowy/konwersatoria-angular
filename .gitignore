@@ -39,6 +39,9 @@ testem.log
 /typings
 __screenshots__/
 
+# Materiały dla prowadzącego
+program.md
+
 # System files
 .DS_Store
 Thumbs.db

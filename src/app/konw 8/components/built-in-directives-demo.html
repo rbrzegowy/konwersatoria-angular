@@ -1,0 +1,203 @@
+<section aria-labelledby="wbudowane-dyrektywy" class="space-y-4">
+  <h2 id="wbudowane-dyrektywy" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Wbudowane dyrektywy
+  </h2>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground"><code>RouterLink</code></h3>
+      <p class="text-sm text-foreground-muted">
+        <code>routerLink="../cwiczenia"</code> prowadzi do sąsiedniej sekcji konwersatorium. Angular
+        zmienia trasę bez przeładowania strony.
+      </p>
+      <a
+        routerLink="../cwiczenia"
+        class="button inline-block rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        Przejdź do ćwiczeń
+      </a>
+    </div>
+
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground"><code>NgOptimizedImage</code></h3>
+      <p class="text-sm text-foreground-muted">
+        <code>ngSrc</code> wskazuje plik okładki warsztatu. Atrybuty <code>width</code> i
+        <code>height</code> rezerwują miejsce na obraz, a <code>priority</code> nadaje mu wysoki
+        priorytet ładowania.
+      </p>
+      <img
+        ngSrc="konw-8/workshop-cover.webp"
+        width="640"
+        height="320"
+        priority
+        alt="Otwarty laptop i notatnik na stole w sali warsztatowej"
+        class="h-auto w-full rounded-lg"
+      />
+    </div>
+
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground"><code>FormField</code></h3>
+      <p class="text-sm text-foreground-muted">
+        <code>[formField]</code> synchronizuje pole e-mail z modelem Signal Forms. Komunikat
+        walidacji pojawia się po opuszczeniu pola.
+      </p>
+
+      @let emailState = registrationForm.email();
+      @let showEmailError = emailState.touched() && emailState.invalid();
+
+      <div class="space-y-1.5">
+        <label for="workshop-email" class="block text-sm font-medium text-foreground">
+          Adres e-mail uczestnika (wymagany)
+        </label>
+        <input
+          id="workshop-email"
+          type="email"
+          autocomplete="email"
+          [formField]="registrationForm.email"
+          [attr.aria-invalid]="showEmailError ? 'true' : null"
+          aria-describedby="workshop-email-errors"
+          class="block w-full rounded-lg border border-control-border px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-invalid:border-danger"
+        />
+        <div id="workshop-email-errors" aria-live="polite" class="text-sm text-danger">
+          @if (showEmailError) {
+            @for (error of emailState.errors(); track error.kind) {
+              <p>{{ error.message }}</p>
+            }
+          }
+        </div>
+      </div>
+
+      <p class="text-sm text-foreground-muted">
+        E-mail w modelu <code class="wrap-anywhere">"{{ registrationModel().email }}"</code>
+      </p>
+    </div>
+
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground"><code>NgTemplateOutlet</code></h3>
+      <p class="text-sm text-foreground-muted">
+        Wspólny szablon wiersza dla różnych warsztatów. Każde wstawienie dostaje własny kontekst z
+        nazwą (<code>$implicit</code>) i salą (<code>room</code>).
+      </p>
+
+      <ng-template #workshopRow let-title let-room="room">
+        <p class="font-semibold text-foreground">{{ title }}</p>
+        <p class="text-sm text-foreground-muted">{{ room }}</p>
+      </ng-template>
+
+      <ul class="divide-y divide-divider rounded-lg bg-surface-muted px-3 text-sm">
+        @for (workshop of workshops; track workshop.id) {
+          <li class="py-2">
+            <ng-container
+              *ngTemplateOutlet="
+                workshopRow;
+                context: { $implicit: workshop.title, room: workshop.room }
+              "
+            />
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground"><code>NgComponentOutlet</code></h3>
+      <p class="text-sm text-foreground-muted">
+        Opcjonalna instrukcja dla uczestników. Outlet tworzy komponent i przekazuje mu nazwę
+        warsztatu przez <code>inputs</code>.
+      </p>
+      <button
+        type="button"
+        [attr.aria-expanded]="showPreparation()"
+        aria-controls="preparation-panel"
+        (click)="showPreparation.set(!showPreparation())"
+        class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        Panel przygotowań
+      </button>
+      <div id="preparation-panel" class="empty:hidden">
+        <ng-container
+          *ngComponentOutlet="
+            showPreparation() ? preparationPanel : null;
+            inputs: preparationInputs
+          "
+        />
+      </div>
+    </div>
+
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">
+        <code>NgPlural</code> i <code>NgPluralCase</code>
+      </h3>
+      <p class="text-sm text-foreground-muted">
+        Dobór fragmentu komunikatu do liczby wolnych miejsc według polskich reguł odmiany.
+      </p>
+      <label for="built-in-places" class="block text-sm font-medium text-foreground">
+        Wolne miejsca w sali 214
+      </label>
+      <input
+        #placesInput
+        id="built-in-places"
+        type="range"
+        min="0"
+        [max]="capacity"
+        [value]="availablePlaces()"
+        (input)="availablePlaces.set(placesInput.valueAsNumber)"
+        class="block w-full accent-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      />
+      <div aria-hidden="true" class="h-1.5 overflow-hidden rounded-full bg-divider">
+        <div class="h-full rounded-full bg-primary-strong" [style.width.%]="availability()"></div>
+      </div>
+      <p
+        aria-live="polite"
+        [ngPlural]="availablePlaces()"
+        [class.bg-highlight]="availablePlaces() === 0"
+        class="rounded-lg px-2 py-1 text-sm font-semibold text-foreground"
+      >
+        <ng-template ngPluralCase="=0">Brak wolnych miejsc</ng-template>
+        <ng-template ngPluralCase="one">{{ availablePlaces() }} wolne miejsce</ng-template>
+        <ng-template ngPluralCase="few">{{ availablePlaces() }} wolne miejsca</ng-template>
+        <ng-template ngPluralCase="many">{{ availablePlaces() }} wolnych miejsc</ng-template>
+        <ng-template ngPluralCase="other">{{ availablePlaces() }} wolnego miejsca</ng-template>
+      </p>
+    </div>
+  </div>
+
+  <details class="rounded-lg border border-divider px-4 py-3">
+    <summary
+      class="cursor-pointer rounded-sm font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    >
+      Dyrektywy spotykane w kodzie i ich odpowiedniki w tym projekcie
+    </summary>
+    <dl class="mt-3 grid grid-cols-1 gap-x-8 gap-y-3 text-sm text-foreground-muted sm:grid-cols-2">
+      <div>
+        <dt class="font-semibold text-foreground"><code>NgClass</code></dt>
+        <dd>Wyróżnienie pełnej sali. Powyżej robi to <code>[class.bg-highlight]</code>.</dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-foreground"><code>NgStyle</code></dt>
+        <dd>Szerokość paska wolnych miejsc. Powyżej ustala ją <code>[style.width.%]</code>.</dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-foreground"><code>*ngIf</code></dt>
+        <dd>
+          Warunkowy komunikat o błędzie formularza. Powyżej wyświetla go <code>&#64;if</code>.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-foreground"><code>*ngFor</code></dt>
+        <dd>
+          Lista warsztatów. Powyżej renderuje ją <code>&#64;for</code> z kluczem
+          <code>workshop.id</code>.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-foreground">
+          <code>NgSwitch</code>, <code>NgSwitchCase</code>, <code>NgSwitchDefault</code>
+        </dt>
+        <dd>
+          Wybór widoku według stanu płatności, np. oczekująca lub opłacona. Zapisz warianty w
+          <code>&#64;switch</code>, <code>&#64;case</code> i <code>&#64;default</code>.
+        </dd>
+      </div>
+    </dl>
+  </details>
+</section>

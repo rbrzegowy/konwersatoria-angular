@@ -1,0 +1,96 @@
+<section aria-labelledby="wlasne-dyrektywy" class="space-y-4">
+  <h2 id="wlasne-dyrektywy" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Własne dyrektywy
+  </h2>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Atrybutowa <code>appHighlight</code></h3>
+      <p class="text-sm text-foreground-muted">
+        Wyróżnia pole z kodem zgłoszenia. Ustaw na nim fokus klawiszem Tab lub najedź na nie
+        kursorem. Zdarzenia i klasy elementu definiuje obiekt <code>host</code> dyrektywy.
+      </p>
+
+      <label for="registration-code" class="block text-sm font-medium text-foreground">
+        Kod potwierdzenia
+      </label>
+      <input
+        id="registration-code"
+        type="text"
+        value="NG-042"
+        readonly
+        [appHighlight]="highlightEnabled()"
+        class="block w-full rounded-lg border border-control-border px-3 py-2 font-mono text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      />
+      <button
+        type="button"
+        [attr.aria-pressed]="highlightEnabled()"
+        (click)="highlightEnabled.set(!highlightEnabled())"
+        class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        Wyróżnianie pola
+      </button>
+    </div>
+
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Strukturalna <code>*appWhenAvailable</code></h3>
+      <p class="text-sm text-foreground-muted">
+        Pokazuje otwarte zapisy albo listę rezerwową. <code>TemplateRef</code> wskazuje szablon, a
+        <code>ViewContainerRef</code> wstawia i usuwa jego widok.
+      </p>
+      <label for="custom-places" class="block text-sm font-medium text-foreground">
+        Wolne miejsca
+      </label>
+      <input
+        #placesInput
+        id="custom-places"
+        type="range"
+        min="0"
+        max="8"
+        [value]="availablePlaces()"
+        (input)="availablePlaces.set(placesInput.valueAsNumber)"
+        class="block w-full accent-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      />
+      <div aria-live="polite" class="min-h-16">
+        <p
+          *appWhenAvailable="availablePlaces(); let places; else waitlist"
+          class="rounded-lg bg-surface-muted p-3 text-sm font-semibold text-primary-strong"
+        >
+          Zapisy otwarte. Wolne miejsca {{ places() }}.
+        </p>
+      </div>
+      <ng-template #waitlist>
+        <p class="rounded-lg bg-highlight p-3 text-sm font-semibold text-on-highlight">
+          Sala jest pełna. Zapisz się na listę rezerwową.
+        </p>
+      </ng-template>
+
+      <details class="text-sm text-foreground-muted">
+        <summary
+          class="cursor-pointer rounded-sm font-medium text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          Zapis z <code>&lt;ng-template&gt;</code>
+        </summary>
+        <pre
+          ngNonBindable
+          class="mt-2 whitespace-pre-wrap wrap-anywhere rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+        ><code>&lt;ng-template
+  [appWhenAvailable]="availablePlaces()"
+  [appWhenAvailableElse]="waitlist"
+  let-places
+&gt;
+  &lt;p&gt;
+    Zapisy otwarte. Wolne miejsca {{ places() }}.
+  &lt;/p&gt;
+&lt;/ng-template&gt;</code></pre>
+        <p class="mt-2">
+          <code>let places</code> odczytuje <code>$implicit</code>. Dyrektywa udostępnia w nim
+          sygnał, więc <code>places()</code> aktualizuje liczbę w tym samym widoku.
+        </p>
+        <p class="mt-2">
+          <code>ngNonBindable</code> pozwala wyświetlić składnię interpolacji w bloku kodu.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>

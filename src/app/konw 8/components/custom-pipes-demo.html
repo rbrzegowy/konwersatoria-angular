@@ -1,0 +1,68 @@
+<section aria-labelledby="wlasne-pipes" class="space-y-4">
+  <h2 id="wlasne-pipes" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Własne pipe’y
+  </h2>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground"><code>excerpt</code> skraca opis karty</h3>
+      <p class="text-sm text-foreground-muted">
+        Dekorator <code>&#64;Pipe</code> ustala nazwę w szablonie, a
+        <code>transform</code> przyjmuje tekst i limit. Wielokropek mieści się w limicie.
+      </p>
+      <label for="excerpt-limit" class="block text-sm font-medium text-foreground">
+        Limit znaków <span class="tabular-nums">({{ excerptLimit() }})</span>
+      </label>
+      <input
+        #limitInput
+        id="excerpt-limit"
+        type="range"
+        min="12"
+        max="100"
+        [value]="excerptLimit()"
+        (input)="excerptLimit.set(limitInput.valueAsNumber)"
+        class="block w-full accent-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      />
+      <p class="rounded-lg bg-surface-muted p-3 text-sm text-primary-strong">
+        {{ description | excerpt: excerptLimit() }}
+      </p>
+      <details class="text-sm text-foreground-muted">
+        <summary
+          class="cursor-pointer rounded-sm font-medium text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          Pełny opis
+        </summary>
+        <p class="mt-2">{{ description }}</p>
+      </details>
+    </div>
+
+    <div class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground"><code>agendaDuration</code> sumuje czas zajęć</h3>
+      <p class="text-sm text-foreground-muted">
+        Po dodaniu przerwy <code>computed</code> zwraca nową tablicę. Czysty pipe przelicza wynik,
+        gdy zmienia się referencja tablicy.
+      </p>
+      <button
+        type="button"
+        [attr.aria-pressed]="includesBreak()"
+        (click)="includesBreak.set(!includesBreak())"
+        class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        Uwzględnij przerwę (15 min)
+      </button>
+      <dl
+        aria-live="polite"
+        class="space-y-2 rounded-lg bg-surface-muted p-3 text-sm text-primary-strong"
+      >
+        <div class="flex flex-wrap justify-between gap-x-3">
+          <dt>Bloki programu</dt>
+          <dd>{{ agendaMinutes().join(' + ') }} min</dd>
+        </div>
+        <div class="flex flex-wrap justify-between gap-x-3 font-semibold">
+          <dt>Łączny czas</dt>
+          <dd>{{ agendaMinutes() | agendaDuration }}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

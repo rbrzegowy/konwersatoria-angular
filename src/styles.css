@@ -1,3 +1,48 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/* Paleta motywu dopasowana do gradientu tła strony. */
+@theme {
+  --background-image-page: linear-gradient(to right, #ef9393, #dfa8bd, #a9c7da, #69bfd0, #8bdeda);
+  --color-surface: #fff;
+  --color-surface-raised: #fcfeff;
+  --color-surface-muted: #fcfcfc;
+  --color-foreground: #18353d;
+  --color-foreground-muted: #405c65;
+  --color-divider: #c7dfe5;
+  --color-control-border: #5f828c;
+  --color-primary: #2f9bb2;
+  --color-primary-soft: #d9eff3;
+  --color-primary-strong: #185d6b;
+  --color-button: color-mix(in srgb, var(--color-primary) 80%, black);
+  --color-button-hover: color-mix(in srgb, var(--color-primary) 72%, black);
+  --color-on-button: #fff;
+  --color-focus: #075668;
+  --color-highlight: #fce9e1;
+  --color-on-highlight: #813442;
+  --color-danger: #a9273b;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-foreground;
+  }
+}
+
+@layer components {
+  .button {
+    --button-fill: var(--color-button);
+    background-color: var(--button-fill);
+    border-color: var(--button-fill);
+    color: var(--color-on-button);
+
+    @variant hover {
+      --button-fill: var(--color-button-hover);
+    }
+  }
+
+  .button:active,
+  .button[aria-expanded='true'],
+  .button[aria-pressed='true'] {
+    --button-fill: var(--color-primary-strong);
+  }
+}
