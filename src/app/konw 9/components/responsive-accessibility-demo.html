@@ -1,0 +1,72 @@
+<section aria-labelledby="responsywnosc-i-dostepnosc" class="space-y-4">
+  <h2
+    id="responsywnosc-i-dostepnosc"
+    tabindex="-1"
+    class="scroll-mt-4 text-2xl font-bold text-foreground"
+  >
+    Responsywność, stany i dostępność
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Projektuj najpierw czytelny układ dla wąskiego ekranu, a następnie dodawaj breakpointy tam,
+    gdzie treść potrzebuje więcej przestrzeni. Sprawdzaj widok z klawiaturą i przy powiększeniu, nie
+    tylko na szerokim ekranie.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Responsywne karty</h3>
+      <p class="text-sm text-foreground-muted">
+        Jedna kolumna na małym ekranie, dwie od breakpointu <code>sm</code>. Zmień szerokość okna w
+        DevTools i sprawdź, czy treść mieści się bez poziomego przewijania.
+      </p>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div class="rounded-lg border border-divider bg-surface-muted p-3">
+          <h4 class="font-semibold text-foreground">Podstawy CSS</h4>
+          <p class="mt-1 text-sm text-foreground-muted">Układ i kaskada</p>
+        </div>
+        <div class="rounded-lg border border-divider bg-surface-muted p-3">
+          <h4 class="font-semibold text-foreground">Style Angulara</h4>
+          <p class="mt-1 text-sm text-foreground-muted">Enkapsulacja i tokeny</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Stan nie może zależeć tylko od koloru</h3>
+      <p class="text-sm text-foreground-muted">
+        Przełącz stan sali. Zwróć uwagę, że zmienia się zarówno wygląd, jak i tekst komunikatu.
+      </p>
+      <button
+        type="button"
+        [attr.aria-pressed]="soldOut()"
+        (click)="soldOut.set(!soldOut())"
+        class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        {{ soldOut() ? 'Otwórz zapisy' : 'Oznacz salę jako pełną' }}
+      </button>
+      <p
+        aria-live="polite"
+        [class.border-danger]="soldOut()"
+        [class.bg-highlight]="soldOut()"
+        class="rounded-lg border border-divider bg-surface-muted p-3 text-sm font-semibold text-foreground"
+      >
+        {{ soldOut() ? 'Sala pełna - zapisz się na listę rezerwową.' : 'Zapisy otwarte.' }}
+      </p>
+      <p class="text-xs text-foreground-muted">
+        Widoczny fokus ułatwia obsługę klawiaturą. Dla animacji używaj wariantu
+        <code>motion-reduce</code>, by respektować preferencje systemowe.
+      </p>
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4">
+    <h3 class="font-semibold text-foreground">Krótka lista kontrolna</h3>
+    <ul class="mt-2 list-inside list-disc space-y-1 text-sm text-foreground-muted">
+      <li>Upewnij się, że kontrast tekstu i kontrolek spełnia WCAG AA.</li>
+      <li>Przejdź widok klawiszem Tab i zachowaj wyraźny fokus.</li>
+      <li>Nie koduj informacji wyłącznie kolorem; używaj też tekstu lub ikony z opisem.</li>
+      <li>Sprawdź kilka szerokości ekranu, powiększenie i ograniczenie ruchu.</li>
+    </ul>
+  </aside>
+</section>

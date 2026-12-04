@@ -1,0 +1,61 @@
+<section aria-labelledby="http-resource" class="space-y-5">
+  <h2 id="http-resource" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Reaktywne pobieranie przez httpResource
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Zasób wykonuje początkowe żądanie automatycznie. Gdy zmieni się sygnał użyty w fabryce żądania,
+    pobiera nową wartość i anuluje poprzednie oczekujące żądanie.
+  </p>
+
+  <article class="space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+    <pre
+      ngNonBindable
+      class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+    ><code>postId = signal(1);
+post = httpResource&lt;Post&gt;(() =&gt; (&#123;
+  url: POSTS_API_URL + '/' + this.postId(),
+&#125;));</code></pre>
+
+    <label for="resource-post-id" class="block text-sm font-medium text-foreground">
+      Wybierz ID wpisu
+    </label>
+    <select
+      id="resource-post-id"
+      [value]="postId()"
+      (change)="updatePostId($event)"
+      class="rounded-lg border border-control-border bg-surface-raised px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    >
+      <option value="1">Post 1</option>
+      <option value="2">Post 2</option>
+      <option value="3">Post 3</option>
+    </select>
+
+    @if (post.isLoading()) {
+      <p role="status" class="text-sm text-foreground-muted">
+        {{ post.hasValue() ? 'Aktualizuję wpis…' : 'Pobieram wpis…' }}
+      </p>
+    }
+
+    @if (post.hasValue()) {
+      <article class="rounded-lg border border-divider p-3">
+        <h3 class="font-semibold text-foreground">{{ post.value().title }}</h3>
+        <p class="mt-1 text-sm text-foreground-muted">{{ post.value().body }}</p>
+        <p class="mt-2 text-xs text-foreground-muted">Post #{{ post.value().id }}</p>
+      </article>
+    }
+
+    @if (post.error()) {
+      <p role="alert" class="text-sm text-danger">{{ errorMessage() }}</p>
+    }
+  </article>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Warto zapamiętać</h3>
+    <p class="mt-2 text-foreground-muted">
+      Zanim odczytasz <code>value()</code>, sprawdź <code>hasValue()</code> - odczyt wartości w
+      stanie błędu może rzucić wyjątek. Używaj <code>httpResource</code> do odczytu, a
+      <code>HttpClient</code> do operacji zmieniających dane.
+    </p>
+  </aside>
+</section>

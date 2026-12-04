@@ -1,0 +1,51 @@
+<section aria-labelledby="routing-overview-title" class="space-y-5">
+  <h2
+    id="routing-overview-title"
+    tabindex="-1"
+    class="scroll-mt-4 text-2xl font-bold text-foreground"
+  >
+    Nawigacja bez przeładowania strony
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Router dopasowuje adres URL do konfiguracji tras, ładuje przypisany widok i renderuje go w
+    <code>&lt;router-outlet&gt;</code>. Nawigacja może pochodzić z linku, kodu komponentu lub
+    bezpośrednio z paska adresu.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Trasa i widok</h3>
+      <pre class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-sm text-foreground"><code>{{ routeConfigExample }}</code></pre>
+      <p class="text-sm leading-6 text-foreground-muted">
+        <code>path</code> opisuje fragment adresu, a <code>loadComponent</code> ładuje standalone
+        komponent dopiero wtedy, gdy trasa jest potrzebna. Puste ścieżki często przekierowują do
+        pierwszej sekcji.
+      </p>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Link zamiast href</h3>
+      <p class="text-sm leading-6 text-foreground-muted">
+        <code>RouterLink</code> uruchamia nawigację Angular Router bez pełnego przeładowania
+        dokumentu. <code>RouterLinkActive</code> synchronizuje wygląd linku ze stanem URL, a
+        <code>ariaCurrentWhenActive</code> komunikuje bieżącą stronę technologiom asystującym.
+      </p>
+      <a
+        [routerLink]="['/', 'konw-4', 'parametry']"
+        class="inline-flex rounded-lg bg-button px-4 py-2 text-sm font-semibold text-on-button hover:bg-button-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        Przejdź do demonstracji parametrów
+      </a>
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm">
+    <h3 class="font-semibold text-foreground">Kiedy potrzebny jest outlet?</h3>
+    <p class="mt-2 leading-6 text-foreground-muted">
+      Każdy poziom zagnieżdżonych tras, który ma renderować trasę potomną, potrzebuje własnego
+      <code>&lt;router-outlet&gt;</code>. W tym konwersatorium sekcje są trasami potomnymi widoku
+      konwersatorium, a prywatna strona jest trasą potomną sekcji guards.
+    </p>
+  </aside>
+</section>

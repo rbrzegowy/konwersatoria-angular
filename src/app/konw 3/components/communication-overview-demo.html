@@ -1,0 +1,59 @@
+<section aria-labelledby="komunikacja-przeglad" class="space-y-5">
+  <h2
+    id="komunikacja-przeglad"
+    tabindex="-1"
+    class="scroll-mt-4 text-2xl font-bold text-foreground"
+  >
+    Dobierz mechanizm do relacji
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Komponenty w hierarchii najczęściej komunikują się przez dane przekazywane w dół i zdarzenia
+    wysyłane w górę. Gdy stan ma być wspólny dla kilku elementów, serwis wstrzykiwany przez Angular
+    DI może być jednym źródłem prawdy.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Rodzic i dziecko</h3>
+      <dl class="space-y-3 text-sm">
+        <div>
+          <dt class="font-semibold text-foreground">Dane w dół</dt>
+          <dd class="mt-1 text-foreground-muted">Rodzic przekazuje dziecku wartość przez input.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-foreground">Zdarzenie w górę</dt>
+          <dd class="mt-1 text-foreground-muted">
+            Dziecko emituje output, rodzic reaguje i aktualizuje stan.
+          </dd>
+        </div>
+      </dl>
+      <p class="rounded-lg border border-divider bg-surface-muted p-3 text-sm text-foreground">
+        Przepływ: rodzic → input dziecka → interakcja → output dziecka → obsługa przez rodzica.
+      </p>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Współdzielony stan</h3>
+      <p class="text-sm text-foreground-muted">
+        Gdy dwa elementy są rodzeństwem albo wiele fragmentów aplikacji korzysta z tych samych
+        danych, serwis może udostępnić wspólny stan lub strumień. Wstrzyknięcie tej samej instancji
+        pozwala komponentom współpracować bez łańcucha pośredników.
+      </p>
+      <ul class="list-inside list-disc space-y-2 text-sm text-foreground-muted">
+        <li>Signals - odczyt synchroniczny bieżącej wartości i reaktywne aktualizacje widoku.</li>
+        <li>RxJS - strumienie zdarzeń, czasu i operacji asynchronicznych.</li>
+        <li>Serwis należy udostępniać odpowiednim zakresem providera.</li>
+      </ul>
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Dwie generacje API komponentów</h3>
+    <p class="mt-2 text-foreground-muted">
+      Zobaczysz klasyczne dekoratory <code>@Input</code>/<code>@Output</code> oraz nowoczesne
+      funkcje <code>input()</code>/<code>output()</code>. Oba warianty definiują kontrakt
+      komponentu. W nowym kodzie preferujemy funkcje signals, ale warto umieć czytać starszy kod.
+    </p>
+  </aside>
+</section>

@@ -1,0 +1,47 @@
+<section aria-labelledby="serwis-strumienie" class="space-y-5">
+  <h2 id="serwis-strumienie" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Serwis jako strumień zdarzeń RxJS
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Gdy komunikacja jest zdarzeniowa lub asynchroniczna, serwis może udostępnić
+    <code>Observable</code>. W tym przykładzie serwis emituje zdarzenia przez <code>Subject</code>,
+    ale na zewnątrz udostępnia tylko Observable.
+  </p>
+
+  <pre
+    ngNonBindable
+    class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+  ><code>@Service()
+export class ActivityStreamService &#123;
+  private readonly eventSubject = new Subject&lt;ActivityEvent&gt;();
+  readonly events$ = this.eventSubject.asObservable();
+
+  publish(message: string) &#123;
+    this.eventSubject.next(&#123; id: this.nextEventId++, message &#125;);
+  &#125;
+&#125;</code></pre>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <app-stream-event-publisher />
+    <app-stream-event-reader />
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Kiedy wybrać Observable?</h3>
+    <ul class="mt-2 list-inside list-disc space-y-1 text-foreground-muted">
+      <li>Gdy źródło publikuje wiele zdarzeń w czasie.</li>
+      <li>Gdy potrzebujesz operatorów RxJS do filtrowania lub łączenia strumieni.</li>
+      <li>Gdy chcesz rozdzielić nadawców od odbiorców.</li>
+      <li>
+        <code>Subject</code> nie przechowuje ostatniej wartości; do stanu początkowego rozważ
+        <code>BehaviorSubject</code>.
+      </li>
+    </ul>
+    <p class="mt-3 text-foreground-muted">
+      <code>toSignal</code> jest mostem do szablonu. Dla strumieni w szablonie można też użyć
+      <code>AsyncPipe</code>; nie twórz wielokrotnie <code>toSignal</code> dla tego samego
+      Observable.
+    </p>
+  </aside>
+</section>

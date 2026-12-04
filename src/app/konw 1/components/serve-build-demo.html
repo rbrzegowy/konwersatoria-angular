@@ -1,0 +1,62 @@
+<section aria-labelledby="start-build" class="space-y-5">
+  <h2 id="start-build" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Uruchamianie aplikacji i build
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Podczas pracy nad aplikacją używamy serwera developerskiego. Gdy chcemy przygotować wynik do
+    wdrożenia, budujemy aplikację. To dwa różne zadania.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Serwer developerski</h3>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>npm ci
+npm start
+# albo: npx ng serve --open</code></pre>
+      <ul class="list-inside list-disc space-y-2 text-sm text-foreground-muted">
+        <li>Uruchamia serwer developerski, domyślnie pod <code>localhost:4200</code>.</li>
+        <li>Obserwuje pliki i odświeża aplikację po zmianach.</li>
+        <li>Zatrzymaj go skrótem <code>Ctrl+C</code> w terminalu.</li>
+      </ul>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Budowanie aplikacji</h3>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>npm run build
+# albo: npx ng build</code></pre>
+      <ul class="list-inside list-disc space-y-2 text-sm text-foreground-muted">
+        <li>Kompiluje aplikację i zapisuje wynik w katalogu <code>dist/</code>.</li>
+        <li>Domyślna konfiguracja tego projektu to build produkcyjny.</li>
+        <li>Build nie uruchamia serwera developerskiego.</li>
+      </ul>
+    </article>
+  </div>
+
+  <ol class="grid gap-3 sm:grid-cols-3">
+    <li class="rounded-lg border border-divider p-4">
+      <h3 class="font-semibold text-foreground">1. Zainstaluj</h3>
+      <p class="mt-1 text-sm text-foreground-muted">
+        <code>npm ci</code> instaluje zależności zgodnie z lockfile.
+      </p>
+    </li>
+    <li class="rounded-lg border border-divider p-4">
+      <h3 class="font-semibold text-foreground">2. Uruchom</h3>
+      <p class="mt-1 text-sm text-foreground-muted">
+        <code>npm start</code> służy do interaktywnej pracy lokalnej.
+      </p>
+    </li>
+    <li class="rounded-lg border border-divider p-4">
+      <h3 class="font-semibold text-foreground">3. Zbuduj</h3>
+      <p class="mt-1 text-sm text-foreground-muted">
+        <code>npm run build</code> sprawdza kompilację i tworzy artefakty.
+      </p>
+    </li>
+  </ol>
+</section>

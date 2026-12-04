@@ -1,0 +1,63 @@
+<section aria-labelledby="template-driven-title" class="space-y-5">
+  <h2 id="template-driven-title" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Template-driven: wiązanie bezpośrednio w szablonie
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Formularz template-driven używa dyrektywy <code>ngModel</code> oraz walidacji HTML i Angulara.
+    Jest krótki, ale mniej wygodny przy złożonych, dynamicznych strukturach.
+  </p>
+
+  <form
+    #messageForm="ngForm"
+    (ngSubmit)="onSubmit()"
+    class="max-w-xl space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5"
+  >
+    <div>
+      <label class="mb-1 block text-sm font-medium text-foreground" for="template-name">Imię</label>
+      <input
+        id="template-name"
+        name="name"
+        [(ngModel)]="message.name"
+        required
+        minlength="2"
+        #name="ngModel"
+        class="form-control"
+      />
+      @if (name.touched && name.invalid) {
+        <p class="mt-1 text-sm text-danger">Podaj co najmniej 2 znaki.</p>
+      }
+    </div>
+
+    <div>
+      <label class="mb-1 block text-sm font-medium text-foreground" for="template-email">E-mail</label>
+      <input
+        id="template-email"
+        name="email"
+        type="email"
+        [(ngModel)]="message.email"
+        required
+        email
+        #email="ngModel"
+        class="form-control"
+      />
+      @if (email.touched && email.invalid) {
+        <p class="mt-1 text-sm text-danger">Podaj poprawny adres e-mail.</p>
+      }
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="messageForm.invalid"
+      class="rounded-lg bg-button px-4 py-2 text-sm font-semibold text-on-button disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      Wyślij
+    </button>
+
+    @if (submitted && messageForm.valid) {
+      <p role="status" class="rounded-lg bg-surface-muted p-3 text-sm text-success">
+        Dziękujemy, {{ message.name }}!
+      </p>
+    }
+  </form>
+</section>

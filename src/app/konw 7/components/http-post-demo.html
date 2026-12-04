@@ -1,0 +1,47 @@
+<section aria-labelledby="http-post" class="space-y-5">
+  <h2 id="http-post" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    POST: wysyłanie danych
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Drugi argument <code>post&lt;T&gt;</code> jest treścią żądania, a typ generyczny opisuje
+    odpowiedź serwera. POST służy do mutacji, więc wykonuj go przez <code>HttpClient</code>, nie
+    przez <code>httpResource</code>.
+  </p>
+
+  <article class="space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+    <pre
+      ngNonBindable
+      class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+    ><code>const body: NewPost = &#123; userId: 1, title, body: text &#125;;
+http.post&lt;Post&gt;(POSTS_API_URL, body).subscribe(&#123;
+  next: post =&gt; this.createdPost.set(post),
+  error: error =&gt; this.errorMessage.set(getHttpErrorMessage(error)),
+&#125;);</code></pre>
+
+    <button
+      type="button"
+      (click)="createPost()"
+      [disabled]="isSaving()"
+      class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {{ isSaving() ? 'Wysyłanie…' : 'Wyślij przykładowy wpis' }}
+    </button>
+
+    <p aria-live="polite" class="min-h-5 text-sm text-danger">{{ errorMessage() }}</p>
+
+    @if (isSaving()) {
+      <p role="status" class="text-sm text-foreground-muted">Trwa wysyłanie wpisu…</p>
+    }
+
+    @if (createdPost(); as post) {
+      <div class="rounded-lg border border-divider bg-surface-muted p-3" aria-live="polite">
+        <h3 class="font-semibold text-foreground">Serwer przyjął wpis</h3>
+        <p class="mt-1 text-sm text-foreground-muted">{{ post.title }} (ID: {{ post.id }})</p>
+        <p class="mt-1 text-xs text-foreground-muted">
+          JSONPlaceholder symuluje zapis - dane nie są trwale przechowywane.
+        </p>
+      </div>
+    }
+  </article>
+</section>

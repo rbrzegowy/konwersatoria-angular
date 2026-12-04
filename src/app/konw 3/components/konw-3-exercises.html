@@ -1,0 +1,74 @@
+<section aria-labelledby="konw-3-cwiczenia" class="space-y-4 border-t border-divider pt-6">
+  <div class="space-y-2">
+    <h2 id="konw-3-cwiczenia" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+      Ćwiczenia (120 min)
+    </h2>
+    <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+      W każdym zadaniu wskaż, kto jest właścicielem stanu, kto może go zmieniać i jak informacja
+      dociera do odbiorcy.
+    </p>
+  </div>
+
+  <ol class="grid gap-3">
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">1. Karta profilu przez klasyczne API (20 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Zbuduj rodzica przechowującego nazwę użytkownika i dziecko wyświetlające kartę przez
+        <code>@Input</code>. Dodaj przycisk w dziecku i poinformuj rodzica o kliknięciu przez
+        <code>@Output</code>.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Rodzic powinien być jedynym miejscem aktualizującym wartość nazwy.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">
+        2. Przepisz kontrakt na input()/output() (20 min)
+      </h3>
+      <p class="text-sm text-foreground-muted">
+        Utwórz nową wersję komponentu z <code>input.required&lt;T&gt;()</code> i
+        <code>output&lt;T&gt;()</code>. Dodaj typowany payload zdarzenia, np. identyfikator
+        wybranego elementu.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Porównaj odczyt inputu sygnałowego w szablonie z polem oznaczonym dekoratorem.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">3. Wspólny ulubiony kolor (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Zbuduj serwis z signalem wybranego koloru i metodą jego zmiany. Dwa komponenty rodzeństwa
+        mają ustawiać kolor i pokazywać aktualny wybór.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Udostępnij signal tylko do odczytu, a zmiany przeprowadź przez metodę serwisu.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">4. Strumień powiadomień (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Dodaj serwis udostępniający <code>Observable&lt;Notification&gt;</code> i metodę publikacji.
+        Nadawca wysyła zdarzenie, a odbiorca pokazuje ostatnie powiadomienie przez
+        <code>toSignal</code> albo <code>AsyncPipe</code>.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Nie udostępniaj modyfikowalnego <code>Subject</code> komponentom.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">5. Dobierz mechanizm do zadania (30 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Zaprojektuj pasek koszyka w nagłówku i osobną stronę koszyka. Określ, czy dane przejdą przez
+        input/output, czy będą współdzielone przez serwis. Następnie uzasadnij wybór signalu lub
+        strumienia RxJS.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Pokaż przepływ danych na diagramie i zaimplementuj wybrany wariant.
+      </p>
+    </li>
+  </ol>
+</section>

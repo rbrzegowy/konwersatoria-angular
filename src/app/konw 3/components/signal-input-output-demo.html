@@ -1,0 +1,60 @@
+<section aria-labelledby="input-output-signals" class="space-y-5">
+  <h2
+    id="input-output-signals"
+    tabindex="-1"
+    class="scroll-mt-4 text-2xl font-bold text-foreground"
+  >
+    Nowoczesne `input()` i `output()`
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Funkcje <code>input()</code> i <code>output()</code> deklarują kontrakt komponentu. Wartość
+    inputu jest sygnałem tylko do odczytu, więc w szablonie dziecka odczytujemy ją przez
+    <code>count()</code>.
+  </p>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Dziecko: deklaracja API</h3>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>readonly count = input.required&lt;number&gt;();
+readonly increment = output&lt;void&gt;();</code></pre>
+      <p class="text-sm text-foreground-muted">
+        `input.required` wymaga przekazania wartości przez rodzica, a typy generyczne opisują
+        kontrakt wejścia i zdarzenia.
+      </p>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Rodzic: wiązanie i obsługa</h3>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>&lt;app-signal-counter-child
+  [count]="count()"
+  (increment)="increment()"
+/&gt;</code></pre>
+      <p class="text-sm text-foreground-muted">
+        Składnia szablonu pozostaje znajoma. Rodzic nadal decyduje, jak zmienić własny stan po
+        otrzymaniu zdarzenia.
+      </p>
+    </article>
+  </div>
+
+  <div class="rounded-xl border border-divider bg-surface-muted p-4">
+    <p aria-live="polite" class="mb-3 text-sm font-semibold text-foreground">
+      Wartość przechowywana w rodzicu: {{ count() }}
+    </p>
+    <app-signal-counter-child [count]="count()" (increment)="increment()" />
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Porównanie</h3>
+    <p class="mt-2 text-foreground-muted">
+      Nowe funkcje lepiej integrują się z reaktywnością signals i dają czytelne API komponentu.
+      Używaj ich w nowym kodzie. Dekoratory pozostają przydatne, gdy analizujesz starsze projekty.
+    </p>
+  </aside>
+</section>

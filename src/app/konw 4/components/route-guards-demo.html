@@ -1,0 +1,81 @@
+<section aria-labelledby="route-guards-title" class="space-y-5">
+  <h2
+    id="route-guards-title"
+    tabindex="-1"
+    class="scroll-mt-4 text-2xl font-bold text-foreground"
+  >
+    Guard jako decyzja o nawigacji
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Guard jest funkcją uruchamianą przez Router w określonym momencie nawigacji. W przykładzie
+    <code>CanActivateFn</code> sprawdza symulowany stan sesji i zwraca <code>UrlTree</code>, aby
+    przekierować niezalogowaną osobę z powrotem do tej sekcji.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Stan demonstracyjny</h3>
+      <p class="text-sm text-foreground-muted" role="status" aria-live="polite">
+        Dostęp:
+        <strong>{{ isAuthenticated() ? 'włączony' : 'wyłączony' }}</strong>
+      </p>
+      <button
+        type="button"
+        [attr.aria-pressed]="isAuthenticated()"
+        (click)="toggleAuthentication()"
+        class="rounded-lg bg-button px-4 py-2 text-sm font-semibold text-on-button hover:bg-button-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        {{ isAuthenticated() ? 'Wyłącz dostęp' : 'Włącz dostęp' }}
+      </button>
+      <a
+        [routerLink]="['strefa-prywatna']"
+        class="block w-fit rounded-lg border border-divider px-4 py-2 text-sm font-semibold text-primary-strong hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        Otwórz strefę prywatną
+      </a>
+      @if (returnUrl()) {
+        <p class="rounded-lg border border-divider bg-surface-muted p-3 text-sm text-foreground">
+          Guard przekierował z adresu <code>{{ returnUrl() }}</code>. Po włączeniu dostępu spróbuj
+          ponownie.
+        </p>
+      }
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Inne momenty kontroli</h3>
+      <dl class="space-y-3 text-sm">
+        <div>
+          <dt class="font-semibold text-foreground">CanActivateChild</dt>
+          <dd class="text-foreground-muted">
+            Sprawdza, czy można aktywować trasę potomną, na przykład wszystkie strony panelu.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-foreground">CanDeactivate</dt>
+          <dd class="text-foreground-muted">
+            Pozwala zatrzymać opuszczenie widoku, na przykład gdy formularz ma niezapisane zmiany.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-foreground">CanMatch</dt>
+          <dd class="text-foreground-muted">
+            Decyduje, czy dana konfiguracja trasy ma pasować; <code>false</code> pozwala Routerowi
+            sprawdzić kolejną pasującą trasę.
+          </dd>
+        </div>
+      </dl>
+    </article>
+  </div>
+
+  <div class="rounded-lg border border-divider bg-surface-muted p-4 text-sm leading-6">
+    <h3 class="font-semibold text-foreground">Bezpieczeństwo</h3>
+    <p class="mt-2 text-foreground-muted">
+      Guard po stronie przeglądarki poprawia przepływ użytkownika, ale nie zabezpiecza danych.
+      Serwer musi niezależnie weryfikować uwierzytelnienie i uprawnienia dla każdego chronionego
+      zasobu. Stan dostępu w tej demonstracji jest wyłącznie symulacją.
+    </p>
+  </div>
+
+  <router-outlet />
+</section>

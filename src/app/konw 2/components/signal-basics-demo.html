@@ -1,0 +1,70 @@
+<section aria-labelledby="signal-podstawy" class="space-y-5">
+  <h2 id="signal-podstawy" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    `signal`: stan, który można odczytać i zmienić
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Signal opakowuje wartość i powiadamia Angulara o jej zmianie. Odczytujemy go przez wywołanie
+    funkcji, a zapisujemy przez <code>set</code> lub <code>update</code>.
+  </p>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <article class="space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Licznik na żywo</h3>
+      <output aria-live="polite" class="block text-5xl font-bold tabular-nums text-foreground">{{
+        countView()
+      }}</output>
+      <div class="flex flex-wrap gap-2">
+        <button
+          type="button"
+          (click)="decrement()"
+          class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          Zmniejsz
+        </button>
+        <button
+          type="button"
+          (click)="increment()"
+          class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          Zwiększ
+        </button>
+        <button
+          type="button"
+          (click)="reset()"
+          class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          Ustaw 0
+        </button>
+      </div>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Co pokazuje przykład?</h3>
+      <ul class="list-inside list-disc space-y-2 text-sm text-foreground-muted">
+        <li><code>signal(0)</code> tworzy zapisywalny signal typu number.</li>
+        <li><code>count()</code> odczytuje aktualną wartość.</li>
+        <li><code>set(0)</code> ustawia konkretną wartość.</li>
+        <li>
+          <code>update(value =&gt; value + 1)</code> liczy nową wartość na podstawie poprzedniej.
+        </li>
+        <li>Szablon odczytuje signal i odświeża powiązany widok po zmianie.</li>
+      </ul>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>count = signal(0);
+count.update(value =&gt; value + 1);
+count.set(0);</code></pre>
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Warto zapamiętać</h3>
+    <p class="mt-2 text-foreground-muted">
+      <code>asReadonly()</code> udostępnia odczyt sygnału bez metod <code>set</code> i
+      <code>update</code>. Nie zamraża jednak obiektów ani tablic wewnątrz wartości - dane złożone
+      aktualizuj niemutowalnie, tworząc nową wartość.
+    </p>
+  </aside>
+</section>

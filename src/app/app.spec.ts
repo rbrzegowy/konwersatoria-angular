@@ -25,9 +25,11 @@ describe('App', () => {
     await fixture.whenStable();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const links = [...compiled.querySelectorAll<HTMLAnchorElement>('header nav a')];
+    const links = [
+      ...compiled.querySelectorAll<HTMLAnchorElement>('header nav[aria-label="Konwersatoria"] a'),
+    ];
     expect(links).toHaveLength(10);
-    expect(router.url).toBe('/konw-1');
+    expect(router.url).toBe('/konw-1/wprowadzenie');
 
     for (const [index, link] of links.entries()) {
       const number = index + 1;

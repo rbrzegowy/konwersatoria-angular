@@ -1,0 +1,357 @@
+<article class="space-y-8">
+  <header class="space-y-3 border-b border-divider pb-6">
+    <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      Zakres materiału do testu - konwersatoria Angular
+    </h1>
+    <p class="max-w-4xl text-foreground-muted">
+      Lista obejmuje tematy widoczne w programach, demonstracjach i ćwiczeniach projektu. Przygotuj
+      się zarówno do wyjaśniania/rozpoznania pojęć, jak i do rozpoznawania podstawowych rozwiązań w
+      kodzie. Zaliczenie konwersatoriów nie obejmuje pisania kodu, jest ono sprawdzane na zaliczeniu
+      laboratoriów.
+    </p>
+  </header>
+
+  <section aria-labelledby="konw-1-heading" class="space-y-3">
+    <h2 id="konw-1-heading" class="text-xl font-semibold text-foreground">
+      Konwersatorium 1 - Angular i komponenty
+    </h2>
+    <ul class="list-disc space-y-2 pl-6 text-foreground-muted">
+      <li>
+        Rola Angulara jako frameworka do budowania aplikacji webowych: organizacja kodu, widoki,
+        nawigacja, formularze i komunikacja z serwerem.
+      </li>
+      <li>
+        Uruchamianie aplikacji: <code>main.ts</code>, <code>bootstrapApplication</code>,
+        konfiguracja aplikacji i główny komponent.
+      </li>
+      <li>
+        Struktura workspace’u Angulara: do czego służą m.in. <code>package.json</code>,
+        <code>angular.json</code>, <code>src/main.ts</code> i pliki aplikacji.
+      </li>
+      <li>
+        Różnica między Angular CLI uruchamianym w terminalu a kodem aplikacji wykonywanym w
+        przeglądarce.
+      </li>
+      <li>
+        Polecenia Angular CLI, w tym <code>ng</code>, <code>ng serve</code>, <code>ng build</code> i
+        <code>ng generate</code>; użycie <code>--dry-run</code>.
+      </li>
+      <li>
+        Różnica między serwerem deweloperskim a buildem i plikami wynikowymi w <code>dist/</code>.
+      </li>
+      <li>Budowa komponentu: klasa TypeScript, szablon, selektor i style.</li>
+      <li>
+        Komponent jako element drzewa widoku: odpowiedzialność komponentu, hierarchia i składanie
+        widoku z komponentów prezentacyjnych.
+      </li>
+      <li>
+        Wygenerowanie komponentu, osadzenie go w komponencie nadrzędnym i odnalezienie jego widoku.
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="konw-2-heading" class="space-y-3">
+    <h2 id="konw-2-heading" class="text-xl font-semibold text-foreground">
+      Konwersatorium 2 - Angular Signals
+    </h2>
+    <ul class="list-disc space-y-2 pl-6 text-foreground-muted">
+      <li>Signal jako reaktywne źródło stanu oraz odczyt jego wartości w kodzie i szablonie.</li>
+      <li>
+        Zmiana stanu przez <code>set()</code> i <code>update()</code> oraz udostępnianie sygnału
+        tylko do odczytu.
+      </li>
+      <li>Niemutowalne aktualizowanie danych złożonych, np. tablicy zadań.</li>
+      <li>
+        <code>computed()</code> do wyliczania wartości pochodnych, filtrowania i agregowania danych
+        bez powielania stanu.
+      </li>
+      <li>Automatyczne śledzenie zależności w szablonach i funkcjach reaktywnych.</li>
+      <li>
+        Zależności dynamiczne w <code>computed()</code>: sygnały odczytane w danym przebiegu są
+        śledzone, a nieodczytane nie powodują jego przeliczenia.
+      </li>
+      <li>
+        <code>effect()</code> do efektów ubocznych i synchronizacji z zewnętrznym API, np.
+        <code>localStorage</code> lub logowaniem; nie do kopiowania danych pochodnych do kolejnego
+        sygnału.
+      </li>
+      <li>Kontekst reaktywny i synchroniczne śledzenie odczytów.</li>
+      <li><code>untracked()</code> do odczytu, który nie ma stać się zależnością efektu.</li>
+      <li>Rozpoznawanie źródła prawdy i oddzielanie stanu źródłowego od wartości pochodnych.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="konw-3-heading" class="space-y-3">
+    <h2 id="konw-3-heading" class="text-xl font-semibold text-foreground">
+      Konwersatorium 3 - komunikacja komponentów i współdzielenie stanu
+    </h2>
+    <ul class="list-disc space-y-2 pl-6 text-foreground-muted">
+      <li>
+        Przepływ danych między komponentem nadrzędnym a dzieckiem oraz odpowiedzialność za stan.
+      </li>
+      <li>Klasyczne API komponentów: <code>@Input</code> i <code>@Output</code>.</li>
+      <li>
+        API oparte na funkcjach: <code>input()</code>, <code>input.required()</code> i
+        <code>output()</code>, w tym typowanie wartości oraz payloadów zdarzeń.
+      </li>
+      <li>Przekazywanie danych w dół drzewa komponentów i zgłaszanie zdarzeń w górę.</li>
+      <li>
+        Współdzielenie stanu między komponentami, które nie komunikują się bezpośrednio, przez
+        serwis.
+      </li>
+      <li>
+        Serwis jako właściciel stanu: udostępnianie sygnału tylko do odczytu i zmienianie go przez
+        metody serwisu.
+      </li>
+      <li>
+        Podstawy strumieni RxJS: <code>Observable</code> i <code>Subject</code>; publikowanie
+        zdarzeń przez serwis bez udostępniania komponentom modyfikowalnego <code>Subject</code>.
+      </li>
+      <li>
+        Odczyt strumienia w komponencie przez <code>toSignal()</code> lub <code>AsyncPipe</code>.
+      </li>
+      <li>
+        Dobór mechanizmu komunikacji do przypadku: input/output, współdzielony serwis, signal lub
+        strumień RxJS.
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="konw-4-heading" class="space-y-3">
+    <h2 id="konw-4-heading" class="text-xl font-semibold text-foreground">
+      Konwersatorium 4 - routing
+    </h2>
+    <ul class="list-disc space-y-2 pl-6 text-foreground-muted">
+      <li>Konfiguracja tras i powiązanie adresu URL z widokiem.</li>
+      <li>
+        Nawigacja przez <code>RouterLink</code> bez przeładowania strony oraz wyświetlanie widoków
+        przez <code>RouterOutlet</code>.
+      </li>
+      <li>Trasy potomne, zagnieżdżanie widoków i leniwe ładowanie sekcji.</li>
+      <li>Trasa domyślna i przekierowanie pustej ścieżki.</li>
+      <li>
+        Parametry ścieżki, np. <code>:courseId</code>, i ich odczyt przez <code>paramMap</code>.
+      </li>
+      <li>Parametry zapytania i różnica między nimi a parametrami ścieżki.</li>
+      <li>Obsługa nieznanego identyfikatora oraz trasy 404.</li>
+      <li>
+        Guardy funkcyjne, w szczególności <code>CanActivateFn</code>, <code>CanDeactivateFn</code>,
+        <code>CanActivateChild</code> i <code>CanMatch</code>.
+      </li>
+      <li>Zwracanie <code>UrlTree</code> przez guarda w celu przekierowania.</li>
+      <li>Ochrona niezapisanych zmian przed opuszczeniem widoku.</li>
+      <li>
+        Testowanie routingu przez linki, bezpośrednie otwieranie i odświeżanie URL oraz przyciski
+        Wstecz/Dalej.
+      </li>
+      <li>
+        Ograniczenia bezpieczeństwa guardów: kontrola po stronie klienta nie zastępuje autoryzacji
+        po stronie serwera.
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="konw-5-heading" class="space-y-3">
+    <h2 id="konw-5-heading" class="text-xl font-semibold text-foreground">
+      Konwersatorium 5 - formularze
+    </h2>
+    <ul class="list-disc space-y-2 pl-6 text-foreground-muted">
+      <li>Model formularza i pola, w tym tekst, e-mail, hasło i zgoda na warunki.</li>
+      <li>
+        Trzy podejścia do formularzy Angulara: Signal Forms, Reactive Forms i Template-driven Forms.
+      </li>
+      <li>
+        Signal Forms: model sygnałowy, <code>FormField</code>, dostęp do stanu pola i walidacja
+        oparta na modelu/schema.
+      </li>
+      <li>
+        Reactive Forms: <code>FormGroup</code>, kontrolki, walidatory, stan formularza,
+        <code>markAllAsTouched()</code> i <code>getRawValue()</code>.
+      </li>
+      <li>
+        Template-driven Forms: <code>FormsModule</code>, <code>ngModel</code> i walidacja
+        deklarowana w szablonie.
+      </li>
+      <li>Walidacja pól wymaganych, minimalnej długości, formatu e-mail oraz wymaganej zgody.</li>
+      <li>
+        Stany poprawności i interakcji pola, np. <code>invalid</code> i <code>touched</code>, oraz
+        warunkowe wyświetlanie komunikatów.
+      </li>
+      <li>
+        Porównywanie źródła wartości, walidacji, typowania i obsługi pól dynamicznych w każdym
+        podejściu.
+      </li>
+      <li>Dobór rodzaju formularza do złożoności przypadku.</li>
+      <li>
+        Dostępność formularza: etykiety, widoczny fokus, powiązanie komunikatów błędu i informowanie
+        o stanie błędu.
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="konw-7-heading" class="space-y-3">
+    <h2 id="konw-7-heading" class="text-xl font-semibold text-foreground">
+      Konwersatorium 7 - HTTP i komunikacja z API
+    </h2>
+    <ul class="list-disc space-y-2 pl-6 text-foreground-muted">
+      <li>Konfiguracja <code>HttpClient</code> w aplikacji Angular.</li>
+      <li>
+        <code>HttpClient.get&lt;T&gt;()</code> i <code>HttpClient.post&lt;T&gt;()</code>, typowanie
+        odpowiedzi oraz charakter zwracanego <code>Observable</code>.
+      </li>
+      <li>
+        Subskrypcja jako moment rozpoczęcia żądania i ponowne żądanie przy ponownej subskrypcji.
+      </li>
+      <li>Odczyt danych z API, np. listy wpisów, oraz tworzenie zasobu metodą POST.</li>
+      <li>Parametry zapytania budowane z użyciem <code>HttpParams</code>.</li>
+      <li>
+        Stany ładowania, wyniku i błędu oraz blokowanie ponownego wysłania podczas trwającej
+        operacji.
+      </li>
+      <li>
+        <code>httpResource</code> jako reaktywny sposób odczytu danych: zależność od sygnału,
+        wartość, błąd i stan ładowania.
+      </li>
+      <li>
+        Reakcja <code>httpResource</code> na zmianę parametru oraz anulowanie nieaktualnego żądania.
+      </li>
+      <li>
+        Różnica zastosowania: <code>httpResource</code> do odczytu, <code>HttpClient</code> do
+        operacji zmieniających dane.
+      </li>
+      <li>
+        Obsługa i propagowanie błędów, <code>HttpErrorResponse</code> i <code>catchError</code>;
+        odróżnianie błędu sieci od odpowiedzi HTTP.
+      </li>
+      <li>
+        Dlaczego błędu nie należy ukrywać pod pustą listą ani zastępować sukcesopodobną wartością.
+      </li>
+      <li>
+        Interceptory funkcyjne, ich rejestracja i zastosowanie do wspólnych nagłówków, pomiaru czasu
+        lub obsługi błędów.
+      </li>
+      <li>
+        Kolejność interceptorów, ograniczanie ich działania do właściwych adresów API i propagowanie
+        błędu do komponentu.
+      </li>
+      <li>
+        Rola typów TypeScript w <code>HttpClient</code>: typ generyczny pomaga w typowaniu, ale sam
+        nie waliduje danych otrzymanych z serwera.
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="konw-8-heading" class="space-y-3">
+    <h2 id="konw-8-heading" class="text-xl font-semibold text-foreground">
+      Konwersatorium 8 - dyrektywy i pipe’y
+    </h2>
+    <ul class="list-disc space-y-2 pl-6 text-foreground-muted">
+      <li>Dyrektywy atrybutowe i strukturalne oraz ich wpływ na elementy i widoki.</li>
+      <li>
+        Dyrektywy wbudowane prezentowane na zajęciach: <code>RouterLink</code>,
+        <code>NgOptimizedImage</code>, <code>FormField</code>, <code>NgTemplateOutlet</code>,
+        <code>NgComponentOutlet</code> oraz <code>NgPlural</code>/<code>NgPluralCase</code>.
+      </li>
+      <li>
+        Współczesny przepływ sterowania w szablonie: <code>&#64;if</code>, <code>&#64;for</code>,
+        <code>&#64;empty</code>, <code>&#64;switch</code>, <code>&#64;case</code> i
+        <code>&#64;default</code>; rozpoznawanie starszych odpowiedników <code>*ngIf</code>,
+        <code>*ngFor</code> i <code>NgSwitch</code>.
+      </li>
+      <li>
+        Ponowne używanie szablonów przez <code>ng-template</code> i <code>NgTemplateOutlet</code>,
+        przekazywanie kontekstu, <code>$implicit</code> oraz nazwanych wartości.
+      </li>
+      <li>
+        Dynamiczne tworzenie komponentu przez <code>NgComponentOutlet</code> i przekazywanie wejść.
+      </li>
+      <li>Własna dyrektywa atrybutowa: wejścia, warunek i zmiana klasy lub zachowania hosta.</li>
+      <li>
+        Własna dyrektywa strukturalna: skrót z <code>*</code>, rozwinięcie do
+        <code>ng-template</code>, <code>TemplateRef</code> i <code>ViewContainerRef</code>.
+      </li>
+      <li>
+        Kontekst widoku strukturalnego, przekazywanie wartości przez <code>let</code>, wariant
+        <code>else</code> oraz unikanie jednoczesnego renderowania niepasujących komunikatów.
+      </li>
+      <li>
+        Pipe’y wbudowane: <code>date</code>, <code>currency</code>, <code>percent</code> i
+        <code>async</code>; argumenty, łączenie pipe’ów, lokalizacja formatów i stan ładowania
+        danych asynchronicznych.
+      </li>
+      <li>Własny pipe: <code>PipeTransform</code>, argumenty i wartości domyślne.</li>
+      <li>
+        Obsługa danych brzegowych przez pipe: pusty tekst, białe znaki, krótkie wartości i
+        ograniczenie liczby zwracanych elementów.
+      </li>
+      <li>
+        Tematy z demonstracji i ćwiczeń: <code>appHighlight</code>, <code>appWhenAvailable</code>,
+        <code>excerpt</code>, <code>agendaDuration</code> oraz formatowanie inicjałów uczestnika.
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="konw-9-heading" class="space-y-3">
+    <h2 id="konw-9-heading" class="text-xl font-semibold text-foreground">
+      Konwersatorium 9 - stylowanie aplikacji w Angularze
+    </h2>
+    <ul class="list-disc space-y-2 pl-6 text-foreground-muted">
+      <li>
+        Podstawy CSS: selektory, kaskada, specyficzność, kolejność reguł i box model (zawartość,
+        padding, obramowanie, margines).
+      </li>
+      <li>Rozpoznawanie reguły CSS, która wygrywa, i diagnozowanie stylów w DevTools.</li>
+      <li>
+        Style komponentowe i globalne: dobór miejsca dla reguł lokalnych, tokenów i wzorców
+        współdzielonych.
+      </li>
+      <li>
+        Domyślna enkapsulacja <code>Emulated</code> i jej wpływ na style komponentu oraz jego
+        dzieci.
+      </li>
+      <li>
+        Style inline i wiązania Angulara: <code>[class.*]</code>, <code>[style.*]</code>, dynamiczne
+        wartości i przełączanie klas.
+      </li>
+      <li>
+        Ograniczenia <code>::ng-deep</code> oraz preferowanie jawnego API komponentu i CSS custom
+        properties do konfiguracji wyglądu.
+      </li>
+      <li>Tailwind: klasy utility, breakpointy i warianty responsywne.</li>
+      <li>Tokeny motywu oraz spójne użycie kolorów, powierzchni, obramowań i odstępów.</li>
+      <li>
+        Projektowanie responsywnych układów i sprawdzanie ich na wąskim, średnim i szerokim ekranie.
+      </li>
+      <li>
+        Dynamiczne stany interfejsu, widoczny fokus klawiatury, semantyczne komunikaty, kontrast i
+        obsługa preferencji ograniczonego ruchu.
+      </li>
+      <li>Użycie DevTools do sprawdzania computed styles, reguł zwycięskich i układu urządzeń.</li>
+      <li>
+        Rola Sass i Angular Material oraz ich kompromisy w porównaniu z Tailwindem używanym w
+        projekcie.
+      </li>
+    </ul>
+  </section>
+
+  <section
+    aria-labelledby="quick-check-heading"
+    class="space-y-3 rounded-xl border border-divider bg-surface-raised p-5"
+  >
+    <h2 id="quick-check-heading" class="text-xl font-semibold text-foreground">
+      Szybka kontrola przed egzaminem i zaliczeniem
+    </h2>
+    <p class="text-foreground-muted">Sprawdź, czy potrafisz:</p>
+    <ul class="list-disc space-y-2 pl-6 text-foreground-muted">
+      <li>wyjaśnić własnymi słowami najważniejsze pojęcia z tematów poruszanych na spotkaniach;</li>
+      <li>dobrać właściwe API do zadania i uzasadnić wybór;</li>
+      <li>prześledzić przepływ danych, stanów i błędów;</li>
+      <li>rozpoznać podstawowe fragmenty kodu Angulara oraz przewidzieć ich rezultat;</li>
+      <li>
+        zaprojektować prosty komponent, formularz, routing, żądanie HTTP lub widok z użyciem
+        poznanych mechanizmów;
+      </li>
+      <li>umiesz statycznie i dynamicznie zmieniać wygląd i zachowanie interfejsu (CSS)</li>
+    </ul>
+  </section>
+</article>

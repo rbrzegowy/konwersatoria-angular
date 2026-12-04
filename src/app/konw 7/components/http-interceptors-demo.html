@@ -1,0 +1,65 @@
+<section aria-labelledby="http-interceptors" class="space-y-5">
+  <h2 id="http-interceptors" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Interceptory funkcyjne
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Interceptor jest funkcją przepuszczającą żądanie przez łańcuch. Może dodać nagłówek, zmierzyć
+    czas, obsłużyć błędy albo przekształcić odpowiedź. Funkcyjne interceptory rejestrujemy przez
+    <code>withInterceptors</code>.
+  </p>
+
+  <article class="space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+    <pre
+      ngNonBindable
+      class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+    ><code>export const workshopHeaderInterceptor: HttpInterceptorFn =
+  (request, next) =&gt; &#123;
+    if (!request.url.startsWith(POSTS_API_URL)) return next(request);
+
+    const updated = request.clone(&#123;
+      setHeaders: &#123; Accept: 'application/json' &#125;,
+    &#125;);
+    return next(updated);
+  &#125;;
+
+provideHttpClient(withInterceptors([workshopHeaderInterceptor]));</code></pre>
+
+    <p class="text-sm text-foreground-muted">
+      Interceptor z
+      <code>src/app/konw 7/interceptors/workshop-header.interceptor.ts</code>
+      dodaje nagłówek tylko do przykładowego API. Żądanie poniżej przechodzi przez ten sam
+      skonfigurowany łańcuch.
+    </p>
+
+    <button
+      type="button"
+      (click)="sendRequest()"
+      [disabled]="isLoading()"
+      class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {{ isLoading() ? 'Pobieranie…' : 'Wyślij żądanie przez interceptor' }}
+    </button>
+
+    @if (isLoading()) {
+      <p role="status" class="text-sm text-foreground-muted">Trwa żądanie…</p>
+    }
+    @if (errorMessage()) {
+      <p role="alert" class="text-sm text-danger">{{ errorMessage() }}</p>
+    }
+    @if (post(); as result) {
+      <p aria-live="polite" class="text-sm text-foreground">
+        Odpowiedź: post #{{ result.id }} „{{ result.title }}”.
+      </p>
+    }
+  </article>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Kolejność ma znaczenie</h3>
+    <p class="mt-2 text-foreground-muted">
+      Żądanie przechodzi przez interceptory w kolejności rejestracji, a odpowiedź wraca przez nie w
+      odwrotnej kolejności. Modyfikuj żądanie przez <code>clone()</code>, bo obiekty żądań są
+      niezmienne.
+    </p>
+  </aside>
+</section>

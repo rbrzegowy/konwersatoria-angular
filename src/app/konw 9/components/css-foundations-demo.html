@@ -1,0 +1,81 @@
+<section aria-labelledby="podstawy-css" class="space-y-4">
+  <h2 id="podstawy-css" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Podstawy CSS
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Style opisują wygląd elementów DOM. Przeglądarka dopasowuje reguły CSS, rozstrzyga kaskadę i
+    oblicza końcowy układ. Angular nie zastępuje CSS - dostarcza strukturę komponentów i sposoby
+    wiązania stylów z danymi.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Selektory, kaskada i specyficzność</h3>
+      <p class="text-sm text-foreground-muted">
+        Reguła musi najpierw pasować do elementu. Gdy kilka reguł ustawia tę samą właściwość,
+        przeglądarka bierze pod uwagę pochodzenie, warstwę, specyficzność i kolejność. Preferuj
+        proste selektory klas zamiast eskalowania specyficzności.
+      </p>
+      <p class="text-sm text-foreground-muted">
+        Do porównania selektorów użyj
+        <a
+          href="https://polypane.app/css-specificity-calculator/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-primary-strong underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          kalkulatora specyficzności CSS
+        </a>
+      </p>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>.card &#123; padding: 1rem; &#125;
+.card--featured &#123; border-color: var(--color-primary); &#125;</code></pre>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Box model w praktyce</h3>
+      <p class="text-sm text-foreground-muted">
+        Zawartość, padding, obramowanie i margines tworzą pudełko elementu. Zmień padding i
+        zaobserwuj, jak zmienia się przestrzeń wewnątrz karty, nie zmieniając jej treści.
+      </p>
+      <label for="card-padding" class="block text-sm font-medium text-foreground">
+        Wewnętrzny odstęp: {{ padding() }} px
+      </label>
+      <input
+        #paddingInput
+        id="card-padding"
+        type="range"
+        min="8"
+        max="40"
+        step="4"
+        [value]="padding()"
+        (input)="padding.set(paddingInput.valueAsNumber)"
+        class="block w-full accent-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      />
+      <div class="rounded-lg border-2 border-dashed border-primary-strong bg-primary-soft">
+        <div
+          [style.padding.px]="padding()"
+          class="rounded-md border border-control-border bg-surface text-sm text-foreground"
+        >
+          Treść karty - obserwuj odstęp między tekstem a obramowaniem.
+        </div>
+      </div>
+      <p class="text-xs text-foreground-muted">
+        Zewnętrzny kontener pokazuje granicę; wnętrze zmienia się przez Angularowe wiązanie stylu.
+      </p>
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Warto zapamiętać</h3>
+    <ul class="mt-2 list-inside list-disc space-y-1 text-foreground-muted">
+      <li>
+        Używaj klas zamiast id/selektorów atrybutowych do opisywania wyglądu. Czyli .save-button
+        zamiast #save-button lub div>section>form>button.
+      </li>
+    </ul>
+  </aside>
+</section>

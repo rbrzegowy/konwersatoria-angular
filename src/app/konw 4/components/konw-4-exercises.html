@@ -1,0 +1,74 @@
+<section aria-labelledby="konw-4-cwiczenia" class="space-y-4 border-t border-divider pt-6">
+  <div class="space-y-2">
+    <h2 id="konw-4-cwiczenia" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+      Ćwiczenia (120 min)
+    </h2>
+    <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+      Zbuduj routing dla małego katalogu kursów. Każdy etap sprawdzaj przez link w aplikacji,
+      bezpośrednie wpisanie adresu URL oraz przyciski Wstecz i Dalej przeglądarki.
+    </p>
+  </div>
+
+  <ol class="grid gap-3">
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">1. Struktura tras i outlet (20 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Dodaj sekcje <code>lista</code>, <code>o-projekcie</code> i <code>cwiczenia</code> jako
+        leniwie ładowane trasy potomne. Dodaj przekierowanie pustej ścieżki do listy i menu z
+        <code>RouterLink</code> oraz <code>RouterLinkActive</code>.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Odśwież każdą trasę bezpośrednio w przeglądarce i potwierdź, że widok nadal się renderuje.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">2. Szczegóły kursu (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Zdefiniuj trasę <code>kursy/:courseId</code>. Odczytaj <code>courseId</code> z
+        <code>paramMap</code>, znajdź kurs w tablicy danych i pokaż czytelny komunikat dla
+        nieznanego identyfikatora.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Dodaj filtr widoku jako parametr zapytania i zaobserwuj, że nie zmienia identyfikatora
+        kursu.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">3. Guard dostępu (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Utwórz serwis z sygnałem przechowującym symulowany stan logowania oraz funkcyjny
+        <code>CanActivateFn</code>. Dla trasy <code>panel</code> zwróć <code>true</code> po
+        zalogowaniu, a w przeciwnym razie zwróć <code>UrlTree</code> prowadzący do strony logowania.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Użyj <code>UrlTree</code> zamiast ręcznego wywołania nawigacji i zwróć uwagę na adres po
+        przekierowaniu.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">4. Ochrona edytora (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Dodaj edytor kursu z informacją o niezapisanych zmianach i guardem
+        <code>CanDeactivateFn</code>. Zmiana sygnału po zapisaniu powinna pozwolić opuścić edytor.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Sprawdź odmowę wyjścia, potwierdzenie wyjścia i zapis przed nawigacją.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">5. Diagnostyka i decyzje (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Dodaj trasę nieznaną z widokiem 404, sprawdź zachowanie przy odświeżeniu i przeanalizuj
+        drzewo tras. Zaproponuj, gdzie w tej aplikacji użyć <code>CanActivateChild</code> lub
+        <code>CanMatch</code>.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Wyjaśnij, dlaczego guard w Angularze nie zastępuje autoryzacji po stronie serwera.
+      </p>
+    </li>
+  </ol>
+</section>

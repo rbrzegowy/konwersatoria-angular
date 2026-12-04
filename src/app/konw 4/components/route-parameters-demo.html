@@ -1,0 +1,74 @@
+<section aria-labelledby="route-parameters-title" class="space-y-5">
+  <h2
+    id="route-parameters-title"
+    tabindex="-1"
+    class="scroll-mt-4 text-2xl font-bold text-foreground"
+  >
+    Parametry ścieżki i zapytania
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Parametr ścieżki identyfikuje zasób, na przykład <code>/parametry/101</code>. Parametry
+    zapytania opisują dodatkowy kontekst widoku, na przykład <code>?view=compact</code>. Oba typy
+    odczytasz z aktywnej trasy.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.8fr)]">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Wybierz pozycję katalogu</h3>
+      <ul class="grid gap-2">
+        @for (item of items; track item.id) {
+          <li>
+            <a
+              [routerLink]="['/konw-4', 'parametry', item.id]"
+              [queryParams]="{ view: 'compact' }"
+              routerLinkActive="button"
+              ariaCurrentWhenActive="page"
+              class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-divider px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus not-aria-[current=page]:bg-surface-muted not-aria-[current=page]:text-primary-strong not-aria-[current=page]:hover:bg-primary-soft"
+            >
+              <span class="font-semibold">{{ item.name }}</span>
+              <span>{{ item.category }} · id {{ item.id }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </article>
+
+    <article
+      aria-live="polite"
+      class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5"
+    >
+      <h3 class="font-semibold text-foreground">Stan aktywnej trasy</h3>
+      @if (selectedItem(); as item) {
+        <dl class="space-y-2 text-sm">
+          <div>
+            <dt class="font-semibold text-foreground">Parametr ścieżki :itemId</dt>
+            <dd class="text-foreground-muted">{{ itemId() }}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-foreground">Wybrana pozycja</dt>
+            <dd class="text-foreground-muted">{{ item.name }} ({{ item.category }})</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-foreground">Parametr zapytania view</dt>
+            <dd class="text-foreground-muted">{{ viewMode() ?? 'brak' }}</dd>
+          </div>
+        </dl>
+      } @else {
+        <p class="text-sm leading-6 text-foreground-muted">
+          Wybierz pozycję, aby dodać identyfikator do ścieżki. Zwróć uwagę, jak zmienia się adres
+          przeglądarki.
+        </p>
+      }
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm leading-6">
+    <h3 class="font-semibold text-foreground">Parametr nie jest zaufanym inputem</h3>
+    <p class="mt-2 text-foreground-muted">
+      Waliduj dane wejściowe przed użyciem, obsłuż brakujący lub nieznany identyfikator i nie
+      traktuj samej nawigacji jako kontroli dostępu. Przy nawigacji między adresami z tym samym
+      komponentem odczyt strumienia <code>paramMap</code> reaguje na kolejne wartości.
+    </p>
+  </aside>
+</section>

@@ -1,0 +1,82 @@
+<section aria-labelledby="narzedzia" class="space-y-4">
+  <h2 id="narzedzia" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Narzędzia zewnętrzne
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Dobór narzędzia wynika z potrzeb zespołu i aplikacji. Zanim dodasz zależność, sprawdź, czy
+    obecny Tailwind i tokeny projektu już rozwiązują problem.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">DevTools przeglądarki</h3>
+      <ol class="list-inside list-decimal space-y-2 text-sm text-foreground-muted">
+        <li>Zbadaj element i zobacz, które reguły pasują do niego.</li>
+        <li>W panelu Computed sprawdź końcową wartość i źródło deklaracji.</li>
+        <li>Testuj układ w trybie urządzeń i zmieniaj szerokość viewportu.</li>
+        <li>Sprawdź fokus, kontrast oraz błędy układu przed zmianą kodu.</li>
+      </ol>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Sass / SCSS</h3>
+      <p class="text-sm text-foreground-muted">
+        Preprocesor dodaje m.in. zagnieżdżanie i funkcje, a następnie kompiluje SCSS do CSS.
+        Przydaje się w rozbudowanych arkuszach, lecz nie zastępuje tokenów, enkapsulacji Angulara
+        ani narzędzi przeglądarki.
+      </p>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>$space-card: 1rem;
+
+.workshop-card &#123;
+  padding: $space-card;
+  &amp;:hover &#123; border-color: teal; &#125;
+&#125;</code></pre>
+      <p class="text-xs text-foreground-muted">
+        W projekcie demonstracyjnym nie dodajemy Sass - pokazujemy, kiedy może być uzasadniony.
+      </p>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Angular Material</h3>
+      <p class="text-sm text-foreground-muted">
+        Biblioteka dostarcza gotowe komponenty interfejsu i wzorce interakcji. Rozważ ją, gdy
+        potrzebujesz większego zestawu spójnych kontrolek; uwzględnij dodatkową zależność,
+        konfigurację motywu i dopasowanie do projektu.
+      </p>
+      <p class="rounded-lg border border-divider bg-surface-muted p-3 text-sm text-foreground">
+        W tym repozytorium pozostajemy przy Tailwind - Angular Material omawiamy jako alternatywę,
+        bez instalowania pakietów.
+      </p>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Tailwind w tym repozytorium</h3>
+      <p class="text-sm text-foreground-muted">
+        Tailwind 4 jest już skonfigurowany przez PostCSS. Globalny motyw w
+        <code>src/styles.css</code> definiuje semantyczne kolory, a szablony używają klas utility.
+      </p>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>@import 'tailwindcss';
+
+@theme &#123;
+  --color-foreground: #18353d;
+  --color-surface-raised: #fcfeff;
+&#125;</code></pre>
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm">
+    <h3 class="font-semibold text-foreground">Jak wybrać?</h3>
+    <p class="mt-1 text-foreground-muted">
+      Prototyp i widoki aplikacji - Tailwind. Rozbudowane arkusze z logiką kompilacji - Sass. Gotowe
+      kontrolki i rozbudowany system komponentów - rozważ Angular Material. W każdym przypadku
+      sprawdź dostępność, rozmiar zależności i spójność z istniejącym motywem.
+    </p>
+  </aside>
+</section>

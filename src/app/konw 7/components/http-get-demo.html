@@ -1,0 +1,48 @@
+<section aria-labelledby="http-get" class="space-y-5">
+  <h2 id="http-get" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    GET, typy, query params i nagłówki
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Parametry zapytania buduj przez <code>HttpParams</code>, a nagłówki przez
+    <code>HttpHeaders</code>. Typ odpowiedzi opisuje oczekiwaną strukturę danych.
+  </p>
+
+  <article class="space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+    <pre
+      ngNonBindable
+      class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+    ><code>const params = new HttpParams()
+  .set('userId', 1)
+  .set('_limit', 3);
+const headers = new HttpHeaders(&#123; Accept: 'application/json' &#125;);
+http.get&lt;Post[]&gt;(POSTS_API_URL, &#123; params, headers &#125;);</code></pre>
+
+    <button
+      type="button"
+      (click)="loadPosts()"
+      [disabled]="isLoading()"
+      class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {{ isLoading() ? 'Pobieranie…' : 'Pobierz 3 wpisy użytkownika 1' }}
+    </button>
+
+    <p aria-live="polite" class="min-h-5 text-sm text-danger">{{ errorMessage() }}</p>
+
+    @if (isLoading()) {
+      <p role="status" class="text-sm text-foreground-muted">Trwa pobieranie wpisów…</p>
+    } @else if (posts().length > 0) {
+      <ul class="grid gap-3 sm:grid-cols-2">
+        @for (post of posts(); track post.id) {
+          <li class="rounded-lg border border-divider p-3">
+            <h3 class="font-semibold text-foreground">{{ post.title }}</h3>
+            <p class="mt-1 text-sm text-foreground-muted">{{ post.body }}</p>
+            <p class="mt-2 text-xs text-foreground-muted">
+              Post #{{ post.id }} · userId: {{ post.userId }}
+            </p>
+          </li>
+        }
+      </ul>
+    }
+  </article>
+</section>

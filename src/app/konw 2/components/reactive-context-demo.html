@@ -1,0 +1,109 @@
+<section aria-labelledby="konteksty-reaktywne" class="space-y-5">
+  <h2 id="konteksty-reaktywne" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Konteksty reaktywne: skąd Angular zna zależności?
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Kontekst reaktywny to moment, w którym Angular obserwuje odczyty sygnałów. Odczytany sygnał
+    staje się zależnością aktualnie wykonywanego konsumenta - np. szablonu, funkcji
+    <code>computed</code> lub <code>effect</code>.
+  </p>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <article class="space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Zależność tracked i odczyt pomocniczy</h3>
+      <dl class="grid gap-2 text-sm">
+        <div class="flex justify-between gap-3">
+          <dt class="text-foreground-muted">trigger - tracked</dt>
+          <dd class="font-semibold text-foreground">{{ trigger() }}</dd>
+        </div>
+        <div class="flex justify-between gap-3">
+          <dt class="text-foreground-muted">incidentalValue - untracked</dt>
+          <dd class="font-semibold text-foreground">{{ incidentalValue() }}</dd>
+        </div>
+      </dl>
+      <div class="flex flex-wrap gap-2">
+        <button
+          type="button"
+          (click)="updateTrigger()"
+          class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          Zmień zależność effectu
+        </button>
+        <button
+          type="button"
+          (click)="updateIncidentalValue()"
+          class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          Zmień odczyt pomocniczy
+        </button>
+      </div>
+      <p class="text-sm text-foreground-muted">
+        Otwórz konsolę. Effect uruchomi się po zmianie <code>trigger</code>, ale sama zmiana
+        <code>incidentalValue</code> nie uruchomi go ponownie, bo odczyt jest opakowany w
+        <code>untracked</code>.
+      </p>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Przykładowy kontekst reaktywny</h3>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>effect(() =&gt; &#123;
+  const trigger = this.trigger();
+  const incidental = untracked(this.incidentalValue);
+  console.info(trigger, incidental);
+&#125;);</code></pre>
+      <ul class="list-inside list-disc space-y-2 text-sm text-foreground-muted">
+        <li>Signal czytany synchronicznie w effect/computed jest śledzony.</li>
+        <li><code>untracked</code> odczytuje wartość bez dodawania zależności.</li>
+        <li>Zależności są dynamiczne: Angular śledzi sygnały odczytane w bieżącym przebiegu.</li>
+        <li>Odczyt po <code>await</code> nie należy już do aktywnego kontekstu synchronicznego.</li>
+      </ul>
+    </article>
+  </div>
+
+  <article class="space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+    <h3 class="font-semibold text-foreground">Zależności dynamiczne w computed</h3>
+    <pre
+      ngNonBindable
+      class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+    ><code>conditionalDetails = computed(() =&gt;
+  this.showDetails()
+        ? 'Wartość: ' + this.detailCount()
+    : 'Szczegóły są ukryte.'
+);</code></pre>
+    <p aria-live="polite" class="text-sm text-foreground">{{ conditionalDetails() }}</p>
+    <div class="flex flex-wrap gap-2">
+      <button
+        type="button"
+        (click)="toggleDetails()"
+        class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        {{ showDetails() ? 'Ukryj szczegóły' : 'Pokaż szczegóły' }}
+      </button>
+      <button
+        type="button"
+        (click)="updateDetailCount()"
+        class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        Zwiększ wartość szczegółu ({{ detailCount() }})
+      </button>
+    </div>
+    <p class="text-sm text-foreground-muted">
+      Gdy szczegóły są ukryte, computed nie odczytuje <code>detailCount</code>, więc ta wartość nie
+      jest wtedy jego zależnością. Pokaż szczegóły, zmień licznik i ukryj je ponownie, aby zobaczyć
+      zmianę aktualnie śledzonych odczytów.
+    </p>
+  </article>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Szablon też jest kontekstem reaktywnym</h3>
+    <p class="mt-2 text-foreground-muted">
+      Gdy szablon odczytuje <code>trigger()</code>, Angular zapamiętuje zależność między sygnałem a
+      widokiem. Po zmianie wartości aktualizuje powiązany fragment interfejsu. Nie trzeba ręcznie
+      subskrybować sygnału ani uruchamiać detekcji zmian.
+    </p>
+  </aside>
+</section>

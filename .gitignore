@@ -41,6 +41,10 @@ __screenshots__/
 
 # Materiały dla prowadzącego
 program.md
+/DLA_TRENERA/
+
+# Instrukcje lokalne
+/AGENTS.md
 
 # System files
 .DS_Store

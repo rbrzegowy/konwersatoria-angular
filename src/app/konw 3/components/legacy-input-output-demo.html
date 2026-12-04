@@ -1,0 +1,58 @@
+<section aria-labelledby="input-output-klasyczne" class="space-y-5">
+  <h2
+    id="input-output-klasyczne"
+    tabindex="-1"
+    class="scroll-mt-4 text-2xl font-bold text-foreground"
+  >
+    Klasyczne `@Input` i `@Output`
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    `@Input` oznacza pole, którego wartość ustawia komponent nadrzędny. `@Output` udostępnia
+    `EventEmitter`, przez który dziecko emituje zdarzenie do rodzica.
+  </p>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Rodzic</h3>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>&lt;app-legacy-counter-child
+  [count]="count()"
+  (increment)="increment()"
+/&gt;</code></pre>
+      <p class="text-sm text-foreground-muted">
+        Rodzic przechowuje stan, wiąże go z inputem i obsługuje output.
+      </p>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Dziecko</h3>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>@Input(&#123; required: true &#125;) count!: number;
+@Output() readonly increment = new EventEmitter&lt;void&gt;();</code></pre>
+      <p class="text-sm text-foreground-muted">
+        Dziecko wyświetla wartość i emituje zdarzenie. Nie zmienia bezpośrednio stanu rodzica.
+      </p>
+    </article>
+  </div>
+
+  <div class="rounded-xl border border-divider bg-surface-muted p-4">
+    <p aria-live="polite" class="mb-3 text-sm font-semibold text-foreground">
+      Wartość przechowywana w rodzicu: {{ count() }}
+    </p>
+    <app-legacy-counter-child [count]="count()" (increment)="increment()" />
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Kiedy spotkasz ten wariant?</h3>
+    <p class="mt-2 text-foreground-muted">
+      Dekoratory nadal występują w istniejących aplikacjach i bibliotekach. Pamiętaj, że wartość
+      inputu należy traktować jako dane od rodzica, a output jako komunikat o zdarzeniu, nie
+      bezpośredni kanał modyfikowania stanu rodzica.
+    </p>
+  </aside>
+</section>

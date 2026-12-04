@@ -1,0 +1,49 @@
+<section aria-labelledby="angular-wprowadzenie" class="space-y-5">
+  <h2
+    id="angular-wprowadzenie"
+    tabindex="-1"
+    class="scroll-mt-4 text-2xl font-bold text-foreground"
+  >
+    Angular jako framework aplikacji
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Angular to platforma do budowania aplikacji webowych. Daje spójny sposób organizowania kodu,
+    tworzenia widoków, nawigacji, formularzy i komunikacji z serwerem. W tym cyklu zaczniemy od
+    podstawowego elementu, z którego składa się widok - komponentu.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Framework dostarcza strukturę</h3>
+      <ul class="list-inside list-disc space-y-2 text-sm text-foreground-muted">
+        <li>Angular uruchamia aplikację i zarządza jej cyklem życia.</li>
+        <li>Szablony opisują widoki, a TypeScript przechowuje ich logikę.</li>
+        <li>Komponenty można łączyć w hierarchię większych widoków.</li>
+        <li>CLI pomaga tworzyć pliki oraz uruchamiać narzędzia projektu.</li>
+      </ul>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Punkt startowy w tym projekcie</h3>
+      <p class="text-sm text-foreground-muted">
+        Plik <code>src/main.ts</code> uruchamia aplikację przez
+        <code>bootstrapApplication(App, appConfig)</code>. Angular tworzy główny komponent
+        <code>App</code>, a ten wyświetla zawartość aplikacji.
+      </p>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>bootstrapApplication(App, appConfig)
+  .catch((error) =&gt; console.error(error));</code></pre>
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Cel konwersatorium</h3>
+    <p class="mt-2 text-foreground-muted">
+      Poznać narzędzia projektu i sposób myślenia o komponencie jako samodzielnym elemencie
+      odpowiedzialnym za fragment widoku. Na razie skupiamy się na strukturze i składaniu widoku.
+    </p>
+  </aside>
+</section>

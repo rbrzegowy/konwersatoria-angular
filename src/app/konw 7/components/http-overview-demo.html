@@ -1,0 +1,55 @@
+<section aria-labelledby="http-podstawy" class="space-y-5">
+  <h2 id="http-podstawy" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Dwa sposoby pracy z HTTP
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Angular udostępnia <code>HttpClient</code> do wykonywania żądań i <code>httpResource</code> do
+    reaktywnego pobierania danych. Oba korzystają z tej samej konfiguracji klienta, w tym z
+    interceptorów.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">HttpClient</h3>
+      <ul class="list-inside list-disc space-y-2 text-sm text-foreground-muted">
+        <li>Metody <code>get&lt;T&gt;</code> i <code>post&lt;T&gt;</code> zwracają Observable.</li>
+        <li>Żądanie rozpoczyna się po subskrypcji; ponowna subskrypcja wykonuje nowe żądanie.</li>
+        <li>Dobrze pasuje do operacji zapisu, takich jak POST, PUT, PATCH i DELETE.</li>
+        <li>Operatory RxJS pozwalają m.in. przekształcać wynik i obsługiwać błędy.</li>
+      </ul>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>http.get&lt;Post&gt;('/api/posts/1').subscribe({
+  next: post =&gt; this.post.set(post),
+  error: error =&gt; this.error.set(getHttpErrorMessage(error)),
+});</code></pre>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">httpResource</h3>
+      <ul class="list-inside list-disc space-y-2 text-sm text-foreground-muted">
+        <li>Zwraca sygnałowy zasób z wartością, błędem i stanem ładowania.</li>
+        <li>Automatycznie wysyła żądanie i ponawia je, gdy zmieni się zależny sygnał.</li>
+        <li>Anuluje nieaktualne żądanie podczas przejścia do nowego parametru.</li>
+        <li>Przeznaczony do odczytu. Do mutacji używaj metod HttpClient.</li>
+      </ul>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>post = httpResource&lt;Post&gt;(() =&gt;
+  '/api/posts/' + this.postId()
+);</code></pre>
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Konfiguracja projektu</h3>
+    <p class="mt-2 text-foreground-muted">
+      W tym projekcie <code>provideHttpClient(withInterceptors([...]))</code> konfiguruje klienta i
+      rejestruje interceptor funkcyjny. Typ w <code>get&lt;Post&gt;</code> pomaga TypeScriptowi, ale
+      sam nie waliduje danych otrzymanych z serwera.
+    </p>
+  </aside>
+</section>

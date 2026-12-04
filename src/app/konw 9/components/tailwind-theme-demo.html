@@ -1,0 +1,64 @@
+<section aria-labelledby="tailwind-i-tokeny" class="space-y-4">
+  <h2 id="tailwind-i-tokeny" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Tailwind i tokeny projektu
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Tailwind dostarcza klasy utility, które składają styl bezpośrednio w szablonie. W tym projekcie
+    Tailwind 4 jest już skonfigurowany; klasy semantyczne, takie jak
+    <code>text-foreground</code> i <code>bg-surface-raised</code>, korzystają z tokenów z
+    <code>src/styles.css</code>.
+  </p>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Komponuj wygląd z utility classes</h3>
+      <p class="text-sm text-foreground-muted">
+        Rozmiary, odstępy, kolor i breakpointy zapisujesz jako klasy. Klasy semantyczne pomagają
+        zachować ten sam motyw między wieloma sekcjami aplikacji.
+      </p>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>&lt;article class="rounded-xl border border-divider
+  bg-surface-raised p-4 sm:p-5"&gt;
+  ...
+&lt;/article&gt;</code></pre>
+      <ul class="list-inside list-disc space-y-1 text-sm text-foreground-muted">
+        <li><code>p-4 sm:p-5</code> zmienia odstęp od małych ekranów wzwyż.</li>
+        <li><code>border-divider</code> i <code>bg-surface-raised</code> używają tokenów motywu.</li>
+        <li>Unikaj powtarzanych, arbitralnych wartości, gdy istnieje token lub wspólny wzorzec.</li>
+      </ul>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Przestaw demonstrację</h3>
+      <p class="text-sm text-foreground-muted">
+        Zmień gęstość karty. Angularowe wiązania klas pozwalają reagować na stan bez dyrektywy
+        <code>NgClass</code>.
+      </p>
+      <button
+        type="button"
+        [attr.aria-pressed]="compact()"
+        (click)="compact.set(!compact())"
+        class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        {{ compact() ? 'Pokaż większe odstępy' : 'Pokaż mniejsze odstępy' }}
+      </button>
+      <article
+        [class.p-3]="compact()"
+        [class.p-6]="!compact()"
+        class="rounded-xl border border-divider bg-surface-muted"
+      >
+        <h4 class="font-semibold text-foreground">Karta warsztatu</h4>
+        <p class="mt-2 text-sm text-foreground-muted">
+          Treść pozostaje ta sama, a sygnał wybiera wariant odstępu.
+        </p>
+      </article>
+      <p class="text-xs text-foreground-muted">
+        Zmienne tematu definiuj w jednym miejscu; lokalne klasy powinny korzystać z uzgodnionej
+        palety.
+      </p>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+<section aria-labelledby="http-errors" class="space-y-5">
+  <h2 id="http-errors" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Propagacja i obsługa błędów
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Błąd HTTP przepływa przez Observable. Warstwa, która potrafi zareagować na błąd, może go
+    obsłużyć. Jeśli warstwa pośrednia go przechwytuje, powinna ponownie rzucić błąd albo zwrócić
+    świadomie wybraną wartość.
+  </p>
+
+  <article class="space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+    <pre
+      ngNonBindable
+      class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+    ><code>http.get&lt;Post&gt;(url).pipe(
+  catchError((error: unknown) =&gt; &#123;
+    this.errorMessage.set(getHttpErrorMessage(error));
+    return throwError(() =&gt; error); // przekazanie błędu dalej
+  &#125;),
+).subscribe(&#123;
+  next: post =&gt; this.post.set(post),
+  error: error =&gt; this.showError(error),
+&#125;);</code></pre>
+
+    <div class="flex flex-wrap gap-3">
+      <button
+        type="button"
+        (click)="loadPost(false)"
+        [disabled]="isLoading()"
+        class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        Poprawne żądanie
+      </button>
+      <button
+        type="button"
+        (click)="loadPost(true)"
+        [disabled]="isLoading()"
+        class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        Wywołaj 404
+      </button>
+    </div>
+
+    @if (isLoading()) {
+      <p role="status" class="text-sm text-foreground-muted">Trwa żądanie…</p>
+    }
+    @if (errorMessage()) {
+      <p role="alert" class="text-sm text-danger">{{ errorMessage() }}</p>
+    }
+    @if (post(); as result) {
+      <p aria-live="polite" class="text-sm text-foreground">
+        Otrzymano post #{{ result.id }}: {{ result.title }}
+      </p>
+    }
+  </article>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Rozróżniaj rodzaje błędów</h3>
+    <ul class="mt-2 list-inside list-disc space-y-1 text-foreground-muted">
+      <li><code>status === 0</code>: problem sieci, połączenia lub CORS.</li>
+      <li><code>4xx</code>: błąd żądania lub brak dostępu.</li>
+      <li><code>5xx</code>: błąd po stronie serwera.</li>
+      <li>Nie zamieniaj błędu po cichu na dane wyglądające jak poprawna odpowiedź.</li>
+    </ul>
+  </aside>
+</section>

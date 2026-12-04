@@ -1,0 +1,49 @@
+<section aria-labelledby="ng-cli" class="space-y-5">
+  <h2 id="ng-cli" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Angular CLI: narzędzie `ng`
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Angular CLI to narzędzie wiersza poleceń, które pracuje na konfiguracji workspace’u i udostępnia
+    komendy do uruchamiania, budowania oraz generowania części aplikacji. W tym projekcie CLI jest
+    zależnością lokalną, więc używaj skryptów npm lub uruchamiaj je przez
+    <code>npx</code>.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Sprawdź narzędzie i projekt</h3>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>npx ng version
+npx ng --help</code></pre>
+      <p class="text-sm text-foreground-muted">
+        CLI odczytuje m.in. <code>angular.json</code>, który wskazuje projekty, źródła, konfigurację
+        builda i zadania developerskie.
+      </p>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Skrypty npm z tego repozytorium</h3>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>npm start       # ng serve
+npm run build   # ng build
+npm test        # ng test</code></pre>
+      <p class="text-sm text-foreground-muted">
+        Skrypt npm korzysta z lokalnej wersji narzędzia zapisanej w zależnościach projektu. Dzięki
+        temu zespół może pracować na tej samej wersji CLI.
+      </p>
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">CLI a kod aplikacji</h3>
+    <p class="mt-2 text-foreground-muted">
+      CLI nie jest frameworkiem uruchamianym w przeglądarce. To narzędzie developerskie, które
+      tworzy pliki i uruchamia zadania projektu. W przeglądarce działa kod zbudowanej aplikacji.
+    </p>
+  </aside>
+</section>

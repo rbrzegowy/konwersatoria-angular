@@ -1,0 +1,73 @@
+<section aria-labelledby="konw-2-cwiczenia" class="space-y-4 border-t border-divider pt-6">
+  <div class="space-y-2">
+    <h2 id="konw-2-cwiczenia" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+      Ćwiczenia (120 min)
+    </h2>
+    <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+      W każdym zadaniu wybierz jedno źródło prawdy. Do pochodnych wartości używaj
+      <code>computed</code>, a effectów tylko do synchronizacji z API zewnętrznym.
+    </p>
+  </div>
+
+  <ol class="grid gap-3">
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">1. Stan licznika (20 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Utwórz signal liczbowy z wartością początkową, przyciski zwiększania i zmniejszania oraz
+        przycisk resetu. Zastosuj <code>update</code> do zmiany względnej i <code>set</code> do
+        ustawienia wartości.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Udostępnij do odczytu readonly signal i pokaż jego wartość w szablonie.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">2. Lista z pochodnymi danymi (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Zbuduj listę zadań przechowywaną w signalu. Dodawanie i oznaczanie zadania jako ukończone ma
+        tworzyć nową tablicę, nie mutować istniejącej.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Przez <code>computed</code> policz liczbę wszystkich i ukończonych zadań.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">3. Filtrowanie przez computed (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Dodaj filtr „wszystkie”, „aktywne” i „ukończone”. Widoczną listę wyliczaj z sygnałów
+        zawierających zadania i wybrany filtr.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Zadbaj, aby zmiana filtra nie modyfikowała źródłowej listy i nie wymagała ręcznej
+        synchronizacji.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">
+        4. Effect do integracji z zewnętrznym API (25 min)
+      </h3>
+      <p class="text-sm text-foreground-muted">
+        Dodaj effect, który reaguje na signal i zapisuje wartość do <code>localStorage</code> albo
+        wysyła ją do prostego adaptera logowania. Rejestruj effect w kontekście komponentu.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Nie używaj effectu do kopiowania danych z listy do osobnego sygnału z licznikiem.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">5. Zależności i untracked (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        W computed uzależnij odczyt dodatkowego sygnału od warunku. Przełączaj warunek i sprawdź,
+        które aktualizacje wywołują ponowne obliczenie. Następnie odczytaj wartość pomocniczą w
+        effect przez <code>untracked</code>.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Wyjaśnij różnicę między sygnałem śledzonym a sygnałem odczytanym bez śledzenia.
+      </p>
+    </li>
+  </ol>
+</section>

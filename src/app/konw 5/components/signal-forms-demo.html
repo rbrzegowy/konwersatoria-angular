@@ -1,0 +1,68 @@
+<section aria-labelledby="signal-forms-title" class="space-y-5">
+  <h2 id="signal-forms-title" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Signal Forms: model jako źródło prawdy
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Formularz oparty o sygnał trzyma wartość bezpośrednio w modelu komponentu. Dyrektywa
+    <code>FormField</code> wiąże pola formularza z drzewem pól utworzonym przez <code>form()</code>.
+  </p>
+
+  <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <form class="space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5" (submit)="onSubmit($event)">
+      <div>
+        <label class="mb-1 block text-sm font-medium text-foreground" for="participant-name">Imię i nazwisko</label>
+        <input
+          id="participant-name"
+          [formField]="participantForm.name"
+          class="form-control"
+          autocomplete="name"
+        />
+        @if (participantForm.name().touched() && participantForm.name().invalid()) {
+          <p class="mt-1 text-sm text-danger">Podaj imię i nazwisko.</p>
+        }
+      </div>
+
+      <div>
+        <label class="mb-1 block text-sm font-medium text-foreground" for="participant-email">E-mail</label>
+        <input
+          id="participant-email"
+          type="email"
+          [formField]="participantForm.email"
+          class="form-control"
+          autocomplete="email"
+        />
+        @if (participantForm.email().touched() && participantForm.email().invalid()) {
+          <p class="mt-1 text-sm text-danger">Podaj poprawny adres e-mail.</p>
+        }
+      </div>
+
+      <label class="flex items-start gap-2 text-sm text-foreground">
+        <input [formField]="participantForm.acceptedTerms" type="checkbox" class="mt-1" />
+        <span>Akceptuję regulamin</span>
+      </label>
+
+      <div class="flex gap-2">
+        <button type="submit" class="rounded-lg bg-button px-4 py-2 text-sm font-semibold text-on-button hover:bg-button-hover">
+          Wyślij
+        </button>
+        <button type="button" (click)="reset()" class="rounded-lg border border-divider px-4 py-2 text-sm font-semibold text-foreground">
+          Wyczyść
+        </button>
+      </div>
+
+      @if (submitted()) {
+        <p role="status" class="rounded-lg bg-surface-muted p-3 text-sm text-success">Formularz został poprawnie wysłany.</p>
+      }
+    </form>
+
+    <aside class="space-y-3 rounded-xl border border-divider bg-surface-muted p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Aktualny model</h3>
+      <pre class="overflow-x-auto text-sm text-foreground"><code>{{ participantModel() | json }}</code></pre>
+      <p class="text-sm leading-6 text-foreground-muted">
+        Formularz i model są synchronizowane w czasie rzeczywistym. <code>schema()</code> opisuje
+        reguły walidacji osobno od szablonu.
+      </p>
+    </aside>
+  </div>
+</section>

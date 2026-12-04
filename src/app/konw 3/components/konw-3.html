@@ -1,0 +1,26 @@
+<header class="space-y-4 border-b border-divider pb-6">
+  <nav aria-label="Tematy konwersatorium 3">
+    <ul class="flex flex-wrap gap-2 text-sm font-semibold">
+      @for (route of topicRoutes; track route.path) {
+        <li>
+          <a
+            [routerLink]="[route.path]"
+            routerLinkActive="button"
+            ariaCurrentWhenActive="page"
+            class="block rounded-lg px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus not-aria-[current=page]:bg-surface-muted not-aria-[current=page]:text-primary-strong not-aria-[current=page]:hover:bg-primary-soft"
+          >
+            {{ route.title }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+    Komunikacja pomiędzy elementami aplikacji
+  </h1>
+</header>
+
+<div class="mt-8">
+  <router-outlet />
+</div>

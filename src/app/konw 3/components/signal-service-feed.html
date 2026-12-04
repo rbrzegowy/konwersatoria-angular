@@ -1,0 +1,11 @@
+<article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4">
+  <h3 class="font-semibold text-foreground">Komponent odczytujący</h3>
+  <p class="text-sm text-foreground-muted">
+    Ten komponent obserwuje readonly signal udostępniony przez tę samą instancję serwisu.
+  </p>
+  <ul class="list-inside list-disc space-y-1 text-sm text-foreground">
+    @for (message of messages(); track $index) {
+      <li>{{ message }}</li>
+    }
+  </ul>
+</article>

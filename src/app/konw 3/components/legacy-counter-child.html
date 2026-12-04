@@ -1,0 +1,11 @@
+<article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4">
+  <h3 class="font-semibold text-foreground">Komponent dziecka</h3>
+  <p class="text-sm text-foreground-muted">Dziecko otrzymało wartość {{ count }} od rodzica.</p>
+  <button
+    type="button"
+    (click)="increment.emit()"
+    class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+  >
+    Wyślij zdarzenie do rodzica
+  </button>
+</article>

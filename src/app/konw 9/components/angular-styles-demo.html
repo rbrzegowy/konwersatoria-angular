@@ -1,0 +1,211 @@
+<section aria-labelledby="style-angulara" class="space-y-4">
+  <h2 id="style-angulara" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Style w Angularze
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Style komponentowe mogą być zapisane w osobnym pliku CSS albo bezpośrednio w metadanych
+    komponentu. Domyślna enkapsulacja <code>Emulated</code> ogranicza selektory do szablonu
+    komponentu, a arkusz globalny pozostaje miejscem dla motywu i reguł wspólnych dla aplikacji.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <article class="local-card space-y-2 rounded-xl border border-divider bg-surface-raised p-4">
+      <h3 class="font-semibold text-foreground">Style lokalne</h3>
+      <p class="text-sm text-foreground-muted">
+        Style komponentu definiujesz w <code>styleUrl</code> albo w <code>styles</code> w
+        <code>@Component</code>. Style lokalne podlegają enkapsulacji i nie wpływają na inne
+        komponenty (w tym dzieci).
+      </p>
+    </article>
+    <article class="space-y-2 rounded-xl border border-divider bg-surface-raised p-4">
+      <h3 class="font-semibold text-foreground">Style globalne</h3>
+      <p class="text-sm text-foreground-muted">
+        Tokeny motywu, typografia bazowa i wzorce wspólne dla wielu widoków umieszczaj globalnie.
+        Zmiana globalna może wpłynąć na inne trasy.
+      </p>
+    </article>
+  </div>
+
+  <section aria-labelledby="podzial-arkuszy" class="space-y-4">
+    <h3 id="podzial-arkuszy" class="text-xl font-bold text-foreground">
+      Podział i ponowne użycie arkuszy
+    </h3>
+    <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+      Formatowania używane w wielu komponentach - na przykład wygląd pól formularza - zdefiniuj w
+      globalnym arkuszu współdzielonym i zaimportuj go raz w <code>src/styles.css</code>. Potem
+      każda sekcja może używać tej samej klasy bez kopiowania CSS.
+    </p>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+        <h4 class="font-semibold text-foreground">Przykład: współdzielony styl pola</h4>
+        <p class="text-sm text-foreground-muted">
+          Klasa <code>.form-control</code> jest zdefiniowana w <code>src/styles/forms.css</code> i
+          dostępna globalnie. Można jej użyć w formularzach należących do różnych komponentów.
+        </p>
+        <label for="shared-form-email" class="block text-sm font-medium text-foreground">
+          E-mail uczestnika
+        </label>
+        <input
+          id="shared-form-email"
+          type="email"
+          value="niepoprawny-adres"
+          aria-invalid="true"
+          aria-describedby="shared-form-email-error"
+          class="form-control"
+        />
+        <p id="shared-form-email-error" class="text-sm text-danger">
+          Styl pola i stan błędu pochodzą ze współdzielonego arkusza.
+        </p>
+        <pre
+          ngNonBindable
+          class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+        ><code>/* src/styles.css */
+@import './styles/forms.css';
+
+/* dowolny szablon komponentu */
+&lt;input class="form-control" aria-invalid="true" /&gt;</code></pre>
+      </article>
+
+      <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+        <h4 class="font-semibold text-foreground">Dziel arkusze według odpowiedzialności</h4>
+        <p class="text-sm text-foreground-muted">
+          Przy większym zestawie styli pliki mogą grupować reguły współdzielone według celu.
+          Importuj tylko moduły, które rzeczywiście istnieją i są potrzebne.
+        </p>
+        <pre
+          ngNonBindable
+          class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+        ><code>src/
+  styles.css                # motyw i punkt wejścia
+  styles/
+    forms.css               # wspólne pola formularzy
+    typography.css          # bazowa typografia
+    layout.css              # wspólne układy
+    vendor-overrides.css    # poprawki bibliotek
+  app/
+    ...</code></pre>
+        <ul class="list-inside list-disc space-y-1 text-sm text-foreground-muted">
+          <li>Importuj wspólne arkusze globalnie raz, nie kopiuj ich do każdego komponentu.</li>
+          <li>Style lokalne trzymaj przy komponencie, który je posiada.</li>
+          <li>Nie twórz plików dla kategorii, które nie mają jeszcze współdzielonych reguł.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Style w osobnym pliku</h3>
+      <p class="text-sm text-foreground-muted">Zobacz<code>.local-card</code>.</p>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>@Component(&#123;
+  templateUrl: './angular-styles-demo.html',
+  styleUrl: './angular-styles-demo.css',
+&#125;)
+export class AngularStylesDemo &#123;&#125;
+
+/* angular-styles-demo.css */
+:host &#123; display: block; &#125;
+.local-card &#123;
+  border-inline-start: 4px solid var(--color-primary-strong);
+&#125;</code></pre>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Klasy i style inline w szablonie</h3>
+      <p class="text-sm text-foreground-muted">
+        Przycisk przełącza klasę CSS przez <code>[class.is-highlighted]</code>, a wiązanie
+        <code>[style.border-color]</code> ustawia pojedynczą właściwość dynamicznie.
+      </p>
+      <app-inline-styles-demo />
+    </article>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Stylowanie host-a, <code>::ng-deep</code></h3>
+      <p class="text-sm text-foreground-muted">
+        <code>::ng-deep</code> pozwala na wyłączenie enkapsulacji w stylach komponentu. Najczęściej
+        używamy go z <code>:host&#123;&#125;</code>. Zmiana koloru obramowania jest zapisana w
+        arkuszu rodzica i przenika do <code>.child-panel</code>.
+      </p>
+      <div class="deep-demo">
+        <app-angular-styles-child />
+      </div>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>/* angular-styles-demo.css */
+.deep-demo ::ng-deep .child-panel &#123;
+  border-color: var(--color-danger);
+&#125;</code></pre>
+      <p class="text-sm font-semibold text-danger">
+        Angular oznacza <code>::ng-deep</code> jako przestarzałe. Nie używaj go w nowym kodzie bez
+        wyraźnej potrzeby. I tak już z 7 lat:)
+      </p>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Preferowana alternatywa: custom properties</h3>
+      <p class="text-sm text-foreground-muted">
+        Zamiast przebijać enkapsulację, uzgodnij zmienną CSS jako część API komponentu. Wartość
+        dziedziczy się przez granicę komponentu bez globalnego selektora.
+      </p>
+      <div class="tokenized-demo">
+        <app-angular-styles-child />
+      </div>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>/* arkusz rodzica */
+.tokenized-demo &#123;
+  --child-panel-border: var(--color-primary-strong);
+&#125;
+
+/* arkusz dziecka */
+.child-panel &#123;
+  border-color: var(--child-panel-border, var(--color-divider));
+&#125;</code></pre>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Kontekst rodzica: <code>:host-context()</code></h3>
+      <p class="text-sm text-foreground-muted">
+        Selektor w komponencie potomnym sprawdza, czy któryś z jego przodków ma klasę
+        <code>.context-demo</code>. W tym przykładzie klasa jest ustawiona na wrapperze rodzica.
+      </p>
+      <div class="context-demo">
+        <app-angular-styles-child />
+      </div>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>/* angular-styles-child.ts */
+:host-context(.context-demo) .child-panel &#123;
+  background: var(--color-primary-soft);
+&#125;</code></pre>
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4">
+    <h3 class="font-semibold text-foreground">Dobór rozwiązania</h3>
+    <dl class="mt-2 grid gap-2 text-sm sm:grid-cols-3">
+      <div>
+        <dt class="font-semibold text-foreground">Układ jednego komponentu</dt>
+        <dd class="text-foreground-muted">Lokalny arkusz CSS albo klasy Tailwind.</dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-foreground">Motyw aplikacji</dt>
+        <dd class="text-foreground-muted">Tokeny i reguły globalne.</dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-foreground">Konfiguracja komponentu potomnego</dt>
+        <dd class="text-foreground-muted">Custom properties lub jawne API komponentu.</dd>
+      </div>
+    </dl>
+  </aside>
+</section>

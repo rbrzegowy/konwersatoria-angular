@@ -1,0 +1,50 @@
+<section aria-labelledby="konw-5-cwiczenia" class="space-y-4 border-t border-divider pt-6">
+  <div class="space-y-2">
+    <h2 id="konw-5-cwiczenia" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+      Ćwiczenia (120 min)
+    </h2>
+    <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+      Zbuduj prosty formularz rejestracyjny i porównaj trzy podejścia. Zacznij od Signal Forms,
+      a potem przenieś tę samą logikę do pozostałych form.
+    </p>
+  </div>
+
+  <ol class="grid gap-3">
+    <li class="rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">1. Model i pola (20 min)</h3>
+      <p class="mt-1 text-sm text-foreground-muted">
+        Utwórz model z polem <code>username</code>, <code>email</code>, <code>password</code> i
+        <code>termsAccepted</code>. Zbuduj Signal Form i powiąż wszystkie pola dyrektywą
+        <code>FormField</code>.
+      </p>
+    </li>
+    <li class="rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">2. Walidacja (25 min)</h3>
+      <p class="mt-1 text-sm text-foreground-muted">
+        Dodaj wymagane pola, minimum długości hasła, poprawny e-mail i wymagane <code>termsAccepted</code>.
+        Pokaż komunikaty tylko dla niepoprawnych i dotkniętych pól.
+      </p>
+    </li>
+    <li class="rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">3. Reactive Forms (25 min)</h3>
+      <p class="mt-1 text-sm text-foreground-muted">
+        Zbuduj ten sam formularz jako <code>FormGroup</code>. Weryfikuj poprawność, wyświetlaj
+        komunikaty po <code>markAllAsTouched()</code> i pokaż <code>getRawValue()</code>.
+      </p>
+    </li>
+    <li class="rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">4. Template-driven (25 min)</h3>
+      <p class="mt-1 text-sm text-foreground-muted">
+        Zbuduj prostą wersję z <code>FormsModule</code>, <code>ngModel</code>, <code>required</code>,
+        <code>minlength</code> i <code>email</code>. Porównaj sposób odczytu stanu kontrolki.
+      </p>
+    </li>
+    <li class="rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">5. Decyzja architektoniczna (25 min)</h3>
+      <p class="mt-1 text-sm text-foreground-muted">
+        Dodaj sześć pól i logikę warunkową dla rodzaju konta. Zapisz, który sposób najlepiej
+        obsługuje ten przypadek i dlaczego. Potwierdź dostępność pola fokusu i komunikatów.
+      </p>
+    </li>
+  </ol>
+</section>

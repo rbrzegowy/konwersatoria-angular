@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+.local-card {
+  border-inline-start: 4px solid var(--color-primary-strong);
+}
+::ng-deep .child-panel {
+  border-color: var(--color-primary-strong);
+}
+.deep-demo ::ng-deep .child-panel {
+  border-color: var(--color-danger);
+}
+
+.tokenized-demo {
+  --child-panel-border: var(--color-primary-strong);
+}

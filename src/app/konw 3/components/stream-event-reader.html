@@ -1,0 +1,14 @@
+<article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4">
+  <h3 class="font-semibold text-foreground">Odbiorca strumienia</h3>
+  @if (latestEvent(); as event) {
+    <p aria-live="polite" class="text-sm text-foreground">
+      Zdarzenie #{{ event.id }}: {{ event.message }}
+    </p>
+  } @else {
+    <p role="status" class="text-sm text-foreground-muted">Oczekiwanie na pierwsze zdarzenie…</p>
+  }
+  <p class="text-xs text-foreground-muted">
+    `toSignal` subskrybuje Observable raz i automatycznie kończy subskrypcję przy zniszczeniu
+    komponentu.
+  </p>
+</article>

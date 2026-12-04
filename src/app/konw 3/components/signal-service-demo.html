@@ -1,0 +1,38 @@
+<section aria-labelledby="serwis-sygnaly" class="space-y-5">
+  <h2 id="serwis-sygnaly" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Serwis jako współdzielony stan signal
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Serwis może przechowywać stan współdzielony przez komponenty, które nie komunikują się
+    bezpośrednio przez relację rodzic-dziecko. Angular DI dostarcza im tę samą instancję serwisu.
+  </p>
+
+  <pre
+    ngNonBindable
+    class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+  ><code>@Service()
+export class SharedMessageService &#123;
+  private readonly _messages = signal&lt;string[]&gt;([]);
+  readonly messages = this._messages.asReadonly();
+
+  addMessage() &#123;
+    this._messages.update(messages =&gt; [...messages, 'Nowa wiadomość']);
+  &#125;
+&#125;</code></pre>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <app-signal-service-controls />
+    <app-signal-service-feed />
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Zasady przepływu</h3>
+    <ul class="mt-2 list-inside list-disc space-y-1 text-foreground-muted">
+      <li>Serwis jest jednym źródłem prawdy dla udostępnionego stanu.</li>
+      <li>Mutacje przechodzą przez metody serwisu.</li>
+      <li>Readonly signal pozwala komponentom odczytywać dane bez bezpośredniej mutacji.</li>
+      <li>W praktyce provider może być globalny albo ograniczony do komponentu/trasy.</li>
+    </ul>
+  </aside>
+</section>

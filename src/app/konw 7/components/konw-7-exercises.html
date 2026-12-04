@@ -1,0 +1,68 @@
+<section aria-labelledby="http-cwiczenia" class="space-y-4 border-t border-divider pt-6">
+  <div class="space-y-2">
+    <h2 id="http-cwiczenia" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+      Ćwiczenia (120 min)
+    </h2>
+    <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+      Skorzystaj z przykładowego API JSONPlaceholder. Wpisy wysłane metodą POST są symulowane i nie
+      zostają trwale zapisane.
+    </p>
+  </div>
+
+  <ol class="grid gap-3">
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">1. Typowany odczyt listy (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Pobierz wpisy dla wybranego użytkownika przez <code>HttpClient.get&lt;Post[]&gt;</code>.
+        Zbuduj query params przez <code>HttpParams</code> i pokaż tytuł, treść oraz identyfikator.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Sprawdź, że zmiana userId i limitu zmienia wynik, a ładowanie blokuje ponowne wysłanie.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">2. Utworzenie wpisu (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Zbuduj typowany obiekt <code>NewPost</code> i wyślij go przez
+        <code>HttpClient.post&lt;Post&gt;</code>. Wyświetl odpowiedź serwera oraz stan zapisu.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Upewnij się, że kliknięcie przycisku nie wysyła drugiego żądania podczas zapisu.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">3. Reaktywny szczegół wpisu (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Zbuduj <code>httpResource</code>, którego URL zależy od sygnału z wybranym ID wpisu. Pokaż
+        stany ładowania, błędu i odpowiedzi.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Szybko zmień ID i zaobserwuj, że zasób reaguje na parametr oraz anuluje nieaktualne żądanie.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">4. Obsługa i propagacja błędu (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Dodaj <code>catchError</code> z mapowaniem <code>HttpErrorResponse</code>. Pokaż osobne
+        komunikaty dla braku połączenia i statusu HTTP. Nie ukrywaj błędu pod pustą listą.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Sprawdź poprawny URL, nieistniejący zasób i zasymulowany błąd sieci.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">5. Wspólny nagłówek w interceptorze (20 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Rozszerz interceptor o pomiar czasu żądania lub jednolitą obsługę błędów. Ogranicz jego
+        działanie do adresów API i pamiętaj o propagowaniu błędu do komponentu.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Zweryfikuj w narzędziach deweloperskich, że nagłówek trafia do właściwego żądania.
+      </p>
+    </li>
+  </ol>
+</section>

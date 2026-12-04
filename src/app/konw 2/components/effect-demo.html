@@ -1,0 +1,55 @@
+<section aria-labelledby="effect" class="space-y-5">
+  <h2 id="effect" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    `effect`: synchronizacja z nie-reaktywnym światem
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Effect wykonuje funkcję co najmniej raz, a później ponownie, gdy zmieni się odczytany w nim
+    sygnał. Angular uruchamia effect asynchronicznie w cyklu wykrywania zmian.
+  </p>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <article class="space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Obserwuj log w konsoli</h3>
+      <p class="text-sm text-foreground-muted">
+        Motyw w przykładzie jest sygnałem. Effect wypisuje jego wartość do konsoli, co reprezentuje
+        synchronizację z zewnętrznym, nie-reaktywnym API.
+      </p>
+      <p aria-live="polite" class="text-sm font-semibold text-foreground">
+        Aktualny motyw: {{ selectedTheme() }}
+      </p>
+      <button
+        type="button"
+        (click)="toggleTheme()"
+        class="button rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        Zmień motyw i sprawdź konsolę
+      </button>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Przykładowy efekt</h3>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>constructor() &#123;
+  effect(() =&gt; &#123;
+    console.info(this.selectedTheme());
+  &#125;);
+&#125;</code></pre>
+      <p class="text-sm text-foreground-muted">
+        Utworzenie effectu w konstruktorze komponentu zapewnia kontekst wstrzykiwania. Angular
+        automatycznie niszczy effect wraz z komponentem.
+      </p>
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Effect nie służy do wyliczania stanu</h3>
+    <p class="mt-2 text-foreground-muted">
+      Nie kopiuj wartości z jednego sygnału do drugiego przez effect. Może to powodować cykle i
+      niepotrzebne aktualizacje. Dla stanu pochodnego używaj <code>computed</code>; effect zostaw do
+      logowania, pamięci przeglądarki lub integracji z biblioteką zewnętrzną.
+    </p>
+  </aside>
+</section>

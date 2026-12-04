@@ -1,0 +1,73 @@
+<section aria-labelledby="cwiczenia" class="space-y-4 border-t border-divider pt-6">
+  <div class="space-y-2">
+    <h2 id="cwiczenia" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+      Ćwiczenia (120 min)
+    </h2>
+    <p class="text-sm text-foreground-muted">
+      Wykonaj zadania na widoku warsztatów. Zachowaj istniejące tokeny, semantykę HTML i dostępne
+      stany komponentów.
+    </p>
+  </div>
+
+  <ol class="grid gap-3">
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">1. Karta warsztatu i box model (20 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Uporządkuj kartę warsztatu: rozdziel zawartość, padding i obramowanie. Nadaj selektorom
+        czytelne nazwy i sprawdź, która reguła odpowiada za każdą właściwość.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Sprawdź, czy zmiana odstępu nie powoduje nakładania tekstu ani poziomego przewijania.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">2. Spójne tokeny wizualne (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Ujednolić kolory, powierzchnie, obramowania i odstępy w kartach, nagłówkach i przyciskach.
+        Wykorzystaj istniejące tokeny motywu zamiast wpisywać nowe, przypadkowe wartości.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Porównaj przynajmniej trzy komponenty: powinny wyglądać jak część jednego interfejsu.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">3. Responsywny układ kart (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Zbuduj siatkę kart warsztatów z jedną kolumną na wąskim ekranie i większą liczbą kolumn
+        tam, gdzie jest na nie miejsce. Użyj breakpointów Tailwind i zachowaj czytelną kolejność
+        treści.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Sprawdź widok wąski, średni i szeroki; żadna treść nie może zniknąć ani wymagać
+        poziomego przewijania.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">4. Dynamiczne stany i fokus (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Powiąż stan dostępności miejsc z klasami przez sygnał i wiązania
+        <code>[class.*]</code>. Dodaj tekstowy komunikat, widoczny fokus klawiatury i właściwy stan
+        <code>aria-pressed</code> dla kontrolki.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Przełączaj stan klawiaturą i sprawdź, czy zmiana jest zrozumiała także bez rozróżniania
+        kolorów.
+      </p>
+    </li>
+
+    <li class="space-y-2 rounded-xl border border-divider p-4">
+      <h3 class="font-semibold text-foreground">5. Audyt w DevTools (25 min)</h3>
+      <p class="text-sm text-foreground-muted">
+        Zbadaj zwycięskie reguły CSS, computed styles i układ w trybie urządzeń. Popraw co najmniej
+        jeden problem z kontrastem, responsywnością lub spójnością stanów.
+      </p>
+      <p class="text-sm font-medium text-foreground">
+        Na koniec opisz, którą regułę poprawiłeś i jak zweryfikowałeś efekt na wąskim ekranie oraz
+        klawiaturą.
+      </p>
+    </li>
+  </ol>
+</section>

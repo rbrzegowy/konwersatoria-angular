@@ -1,0 +1,56 @@
+<section aria-labelledby="ng-generate" class="space-y-5">
+  <h2 id="ng-generate" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Generowanie kodu przez `ng generate`
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Generator (schematic) tworzy pliki i podstawowy szkielet według konwencji Angulara. Zmniejsza
+    ilość powtarzalnej konfiguracji, ale wygenerowany kod nadal trzeba przeczytać i dopasować do
+    odpowiedzialności elementu.
+  </p>
+
+  <article class="space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+    <h3 class="font-semibold text-foreground">Utwórz komponent</h3>
+    <pre
+      ngNonBindable
+      class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+    ><code>npx ng generate component components/welcome-panel
+# krótszy alias:
+npx ng g c components/welcome-panel
+# najpierw pokaż plan bez zapisywania plików:
+npx ng g c components/welcome-panel --dry-run</code></pre>
+
+    <p class="text-sm text-foreground-muted">
+      W tym workspace komponent trafi do <code>src/app/components/welcome-panel/</code>. CLI
+      wygeneruje pliki TypeScript i szablonu, arkusz stylów oraz test komponentu zgodnie z
+      konfiguracją generatora.
+    </p>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      <div class="rounded-lg border border-divider bg-surface-muted p-3">
+        <h4 class="font-semibold text-foreground">Przydatne formy poleceń</h4>
+        <ul class="mt-2 list-inside list-disc space-y-1 text-sm text-foreground-muted">
+          <li><code>ng g c</code> - komponent</li>
+          <li><code>ng g s</code> - serwis</li>
+          <li><code>ng g d</code> - dyrektywa</li>
+          <li><code>ng g p</code> - pipe</li>
+        </ul>
+      </div>
+      <div class="rounded-lg border border-divider bg-surface-muted p-3">
+        <h4 class="font-semibold text-foreground">Nie zgaduj opcji</h4>
+        <p class="mt-2 text-sm text-foreground-muted">
+          Pomoc generatora pokaże dostępne schematy i ich opcje:
+          <code>npx ng generate --help</code> albo <code>npx ng g c --help</code>.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Warto zapamiętać</h3>
+    <p class="mt-2 text-foreground-muted">
+      Nazwa i ścieżka po komendzie określają miejsce oraz nazwę nowego elementu. Zanim uruchomisz
+      generator, upewnij się, że pracujesz w katalogu workspace’u i wybierasz odpowiedni projekt.
+    </p>
+  </aside>
+</section>

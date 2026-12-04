@@ -1,0 +1,56 @@
+<section aria-labelledby="forms-comparison-title" class="space-y-5">
+  <h2 id="forms-comparison-title" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Który sposób formularza wybrać?
+  </h2>
+
+  <div class="overflow-x-auto rounded-xl border border-divider">
+    <table class="min-w-full text-left text-sm">
+      <thead class="bg-surface-muted text-foreground">
+        <tr>
+          <th scope="col" class="px-4 py-3">Cecha</th>
+          <th scope="col" class="px-4 py-3">Signal Forms</th>
+          <th scope="col" class="px-4 py-3">Reactive Forms</th>
+          <th scope="col" class="px-4 py-3">Template-driven</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-divider text-foreground-muted">
+        <tr>
+          <th scope="row" class="px-4 py-3 font-semibold text-foreground">Źródło wartości</th>
+          <td class="px-4 py-3">Sygnalowy model</td>
+          <td class="px-4 py-3">FormControl / FormGroup</td>
+          <td class="px-4 py-3">Obiekt + ngModel</td>
+        </tr>
+        <tr>
+          <th scope="row" class="px-4 py-3 font-semibold text-foreground">Walidacja</th>
+          <td class="px-4 py-3">Schema i logika pól</td>
+          <td class="px-4 py-3">Validatorzy w klasie</td>
+          <td class="px-4 py-3">Atrybuty i dyrektywy w szablonie</td>
+        </tr>
+        <tr>
+          <th scope="row" class="px-4 py-3 font-semibold text-foreground">Dynamiczne pola</th>
+          <td class="px-4 py-3">Dobrze</td>
+          <td class="px-4 py-3">Dobrze</td>
+          <td class="px-4 py-3">Mniej wygodnie</td>
+        </tr>
+        <tr>
+          <th scope="row" class="px-4 py-3 font-semibold text-foreground">Typowanie</th>
+          <td class="px-4 py-3">Silne, oparte o model</td>
+          <td class="px-4 py-3">Silne, oparte o typy formularza</td>
+          <td class="px-4 py-3">Ograniczone</td>
+        </tr>
+        <tr>
+          <th scope="row" class="px-4 py-3 font-semibold text-foreground">Najlepszy przypadek</th>
+          <td class="px-4 py-3">Nowe, reaktywne formularze</td>
+          <td class="px-4 py-3">Złożone formularze Angulara</td>
+          <td class="px-4 py-3">Proste formularze i szybką funkcję</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm leading-6 text-foreground-muted">
+    Dla nowych formularzy w Angular 22 warto zacząć od Signal Forms. Reactive Forms nadal są
+    dobrym wyborem przy istniejącym kodzie i kontroli w TypeScript. Template-driven Forms sprawdzają
+    się w małych, statycznych formularzach.
+  </aside>
+</section>

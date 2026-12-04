@@ -1,0 +1,88 @@
+<section aria-labelledby="architektura-komponentow" class="space-y-5">
+  <h2
+    id="architektura-komponentow"
+    tabindex="-1"
+    class="scroll-mt-4 text-2xl font-bold text-foreground"
+  >
+    Komponent jako element widoku
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Komponent to podstawowy blok interfejsu w Angularze. Łączy klasę TypeScript, szablon i style w
+    jednostkę, którą framework może utworzyć i umieścić w widoku. Ma określoną odpowiedzialność oraz
+    selektor, pod którym można użyć go w innym szablonie.
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-3">
+    <article class="rounded-xl border border-divider bg-surface-raised p-4">
+      <h3 class="font-semibold text-foreground">Klasa</h3>
+      <p class="mt-2 text-sm text-foreground-muted">
+        Opisuje zachowanie i dane potrzebne do wyświetlenia tego fragmentu.
+      </p>
+    </article>
+    <article class="rounded-xl border border-divider bg-surface-raised p-4">
+      <h3 class="font-semibold text-foreground">Szablon</h3>
+      <p class="mt-2 text-sm text-foreground-muted">
+        Definiuje strukturę HTML widoku, którą Angular renderuje w przeglądarce.
+      </p>
+    </article>
+    <article class="rounded-xl border border-divider bg-surface-raised p-4">
+      <h3 class="font-semibold text-foreground">Selektor i style</h3>
+      <p class="mt-2 text-sm text-foreground-muted">
+        Selektor pozwala osadzić komponent w szablonie rodzica, a style określają jego wygląd.
+      </p>
+    </article>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Przykładowy komponent</h3>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>@Component(&#123;
+  selector: 'app-welcome-panel',
+  templateUrl: './welcome-panel.html',
+&#125;)
+export class WelcomePanel &#123;
+  protected readonly heading = 'Witaj w aplikacji';
+&#125;</code></pre>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>&lt;section&gt;
+  &lt;h2&gt;&#123;&#123; heading &#125;&#125;&lt;/h2&gt;
+  &lt;p&gt;To jest widok komponentu.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+    </article>
+
+    <article class="space-y-3 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5">
+      <h3 class="font-semibold text-foreground">Kompozycja widoku</h3>
+      <p class="text-sm text-foreground-muted">
+        Duży widok budujemy z mniejszych, nazwanych elementów. Każdy komponent powinien mieć
+        czytelną rolę w strukturze interfejsu.
+      </p>
+      <pre
+        ngNonBindable
+        class="overflow-x-auto rounded-lg bg-surface-muted p-3 text-xs text-foreground"
+      ><code>App
+├── AppHeader
+├── MainLayout
+│   ├── SideNavigation
+│   └── PageContent
+└── AppFooter</code></pre>
+      <p class="text-sm text-foreground-muted">
+        Główny komponent aplikacji stanowi korzeń drzewa widoku, a jego szablon składa kolejne
+        komponenty w całość.
+      </p>
+    </article>
+  </div>
+
+  <aside class="rounded-lg border border-divider bg-surface-muted p-4 text-sm text-foreground">
+    <h3 class="font-semibold">Jak rozpoznać dobrą odpowiedzialność?</h3>
+    <p class="mt-2 text-foreground-muted">
+      Zadaj pytanie: „Jaki fragment interfejsu ten komponent opisuje?”. Jeśli odpowiedź wymaga
+      wyliczenia wielu niezwiązanych widoków, rozważ podział na mniejsze komponenty.
+    </p>
+  </aside>
+</section>

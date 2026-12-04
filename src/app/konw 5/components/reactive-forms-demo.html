@@ -1,0 +1,42 @@
+<section aria-labelledby="reactive-forms-title" class="space-y-5">
+  <h2 id="reactive-forms-title" tabindex="-1" class="scroll-mt-4 text-2xl font-bold text-foreground">
+    Reactive Forms: model formularza w TypeScript
+  </h2>
+
+  <p class="max-w-3xl text-sm leading-6 text-foreground-muted">
+    Reactive Forms definiuje drzewo <code>FormControl</code> i <code>FormGroup</code> w klasie.
+    Szablon wiąże elementy przez <code>formGroup</code> i <code>formControlName</code>.
+  </p>
+
+  <form
+    [formGroup]="contactForm"
+    (ngSubmit)="onSubmit()"
+    class="max-w-xl space-y-4 rounded-xl border border-divider bg-surface-raised p-4 sm:p-5"
+  >
+    <div>
+      <label class="mb-1 block text-sm font-medium text-foreground" for="reactive-name">Imię</label>
+      <input id="reactive-name" formControlName="name" class="form-control" />
+      @if (contactForm.controls.name.touched && contactForm.controls.name.invalid) {
+        <p class="mt-1 text-sm text-danger">Podaj co najmniej 2 znaki.</p>
+      }
+    </div>
+
+    <div>
+      <label class="mb-1 block text-sm font-medium text-foreground" for="reactive-email">E-mail</label>
+      <input id="reactive-email" type="email" formControlName="email" class="form-control" />
+      @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) {
+        <p class="mt-1 text-sm text-danger">Podaj poprawny adres e-mail.</p>
+      }
+    </div>
+
+    <button type="submit" class="rounded-lg bg-button px-4 py-2 text-sm font-semibold text-on-button">
+      Wyślij
+    </button>
+
+    @if (submittedValue.value) {
+      <p role="status" class="rounded-lg bg-surface-muted p-3 text-sm text-success">
+        {{ submittedValue.value }}
+      </p>
+    }
+  </form>
+</section>
