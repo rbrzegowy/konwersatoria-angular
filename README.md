@@ -1,59 +1,49 @@
-# KonwersatoriaAngular
+# Konwersatoria Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.6.
+Projekt demonstracyjny do prezentowania Angulara podczas konwersatoriów. Zawiera przykłady, demonstracje kodu i ćwiczenia dla studentów.
 
-## Development server
+## Zawartość
 
-To start a local development server, run:
+| Trasa | Temat |
+| --- | --- |
+| `/konw-1` | Angular i komponenty |
+| `/konw-2` | Angular Signals |
+| `/konw-3` | Komunikacja komponentów i współdzielenie stanu |
+| `/konw-4` | Routing |
+| `/konw-5` | Formularze |
+| `/konw-6` | Spotkanie FAQ |
+| `/konw-7` | HTTP i komunikacja z API |
+| `/konw-8` | Dyrektywy i pipe’y |
+| `/konw-9` | Stylowanie aplikacji w Angularze |
+| `/konw-10` | Zakres materiału do testu |
 
-```bash
-ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Wymagania
 
-## Code scaffolding
+- Node.js i npm
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Uruchomienie lokalne
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Zainstaluj zależności i uruchom serwer deweloperski:
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Otwórz `http://localhost:4200/`. Aplikacja odświeża się automatycznie po zmianie plików źródłowych.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Budowanie
 
 ```bash
-ng test
+npm run build
 ```
 
-## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+Testy uruchamiane są przez Angular CLI z runnerem Vitest.
 
-```bash
-ng e2e
-```
+## Struktura projektu
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/app/konw N/` zawiera komponenty, przykłady i ćwiczenia danego konwersatorium.
+- `src/app/app.routes.ts` definiuje główne trasy konwersatoriów.
+- `src/styles.css` zawiera globalne style i konfigurację motywu Tailwind CSS.
